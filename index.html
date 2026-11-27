@@ -1,0 +1,3044 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Wesoła Szkoła Pierwszaka 🎓 Klasa 1</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+
+  <style>
+    :root {
+      --bg-sky: #e0f2fe;
+      --card-bg: #ffffff;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --accent-yellow: #facc15;
+      --accent-green: #22c55e;
+      --accent-red: #ef4444;
+      --accent-purple: #a855f7;
+      --vowel-red: #e11d48;
+      --consonant-blue: #0284c7;
+      --text-dark: #1e293b;
+      --radius: 20px;
+      --shadow-fun: 0 8px 20px -4px rgba(0, 0, 0, 0.08), 0 6px 8px -4px rgba(0, 0, 0, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      overscroll-behavior-y: none;
+      min-height: 100vh;
+      min-height: -webkit-fill-available;
+    }
+
+    body {
+      font-family: 'Quicksand', 'Nunito', -apple-system, sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #fef3c7 50%, #f3e8ff 100%);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 12px);
+    }
+
+    /* Top Navigation Bar */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .user-profile-badge {
+      background: #f1f5f9;
+      border: 2px solid #cbd5e1;
+      border-radius: 50px;
+      padding: 4px 12px 4px 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #0f172a;
+      transition: all 0.2s;
+    }
+
+    .user-profile-badge:active {
+      transform: scale(0.96);
+      background: #e2e8f0;
+    }
+
+    .user-avatar-circle {
+      width: 32px;
+      height: 32px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stars-counter {
+      background: #fef08a;
+      border: 2px solid #eab308;
+      border-radius: 50px;
+      padding: 4px 10px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #854d0e;
+      box-shadow: 0 3px 0 #ca8a04;
+      cursor: pointer;
+    }
+
+    .btn-icon {
+      background: #f1f5f9;
+      border: 2px solid #cbd5e1;
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .btn-icon:active {
+      transform: scale(0.92);
+      background: #e2e8f0;
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 620px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 12px 12px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Common Cards & Buttons */
+    .fun-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-fun);
+      border: 3px solid #f1f5f9;
+      padding: 16px 14px;
+      width: 100%;
+    }
+
+    .fun-btn {
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 1.15rem;
+      padding: 10px 18px;
+      border-radius: 18px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s, box-shadow 0.1s;
+      min-height: 46px;
+    }
+
+    .fun-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0px !important;
+    }
+
+    .btn-primary { background: #38bdf8; color: #0c4a6e; box-shadow: 0 5px 0 #0284c7; }
+    .btn-accent { background: #facc15; color: #713f12; box-shadow: 0 5px 0 #ca8a04; }
+    .btn-green { background: #4ade80; color: #14532d; box-shadow: 0 5px 0 #16a34a; }
+    .btn-purple { background: #c084fc; color: #581c87; box-shadow: 0 5px 0 #9333ea; }
+    .btn-rose { background: #fb7185; color: #881337; box-shadow: 0 5px 0 #e11d48; }
+
+    /* Screen Views */
+    .screen {
+      display: none;
+      width: 100%;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* HUB EKRANU GŁÓWNEGO */
+    .hero-title {
+      text-align: center;
+      margin-bottom: 12px;
+      width: 100%;
+    }
+
+    .hero-title h2 {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #0369a1;
+      line-height: 1.2;
+    }
+
+    .hero-title p {
+      font-size: 0.95rem;
+      color: #64748b;
+      font-weight: 700;
+    }
+
+    .hub-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .hub-box {
+      background: white;
+      border-radius: 20px;
+      padding: 12px 14px;
+      cursor: pointer;
+      border: 3px solid transparent;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.15s;
+    }
+
+    .hub-box:active { transform: scale(0.97); }
+
+    .hub-box.syllables { border-color: #38bdf8; background: linear-gradient(90deg, #ffffff 65%, #f0f9ff 100%); }
+    .hub-box.math { border-color: #facc15; background: linear-gradient(90deg, #ffffff 65%, #fefce8 100%); }
+    .hub-box.tracing { border-color: #c084fc; background: linear-gradient(90deg, #ffffff 65%, #faf5ff 100%); }
+    .hub-box.multiplayer { border-color: #4ade80; background: linear-gradient(90deg, #ffffff 65%, #f0fdf4 100%); }
+    .hub-box.stickers { border-color: #fb7185; background: linear-gradient(90deg, #ffffff 65%, #fff1f2 100%); }
+
+    .hub-box-icon {
+      font-size: 2.6rem;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+    }
+
+    .hub-box-content { flex: 1; text-align: left; }
+    .hub-box-content h3 { font-size: 1.2rem; font-weight: 900; line-height: 1.1; margin-bottom: 2px; }
+    .hub-box.syllables h3 { color: #0284c7; }
+    .hub-box.math h3 { color: #d97706; }
+    .hub-box.tracing h3 { color: #9333ea; }
+    .hub-box.multiplayer h3 { color: #16a34a; }
+    .hub-box.stickers h3 { color: #e11d48; }
+
+    .hub-box-content p {
+      font-size: 0.8rem;
+      color: #64748b;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    /* Submenus & Difficulty Pills */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    .difficulty-selector-bar {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin-bottom: 12px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.7);
+      padding: 4px;
+      border-radius: 16px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .diff-pill {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      background: transparent;
+      color: #475569;
+      transition: all 0.15s;
+      flex: 1;
+      text-align: center;
+    }
+
+    .diff-pill.active {
+      background: #0284c7;
+      color: white;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.3);
+    }
+
+    .diff-pill.active.accent { background: #d97706; box-shadow: 0 2px 6px rgba(217, 119, 6, 0.3); }
+
+    .level-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .level-card {
+      background: white;
+      border-radius: 16px;
+      padding: 12px;
+      cursor: pointer;
+      border: 2px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.15s;
+    }
+
+    .level-card:active {
+      transform: scale(0.97);
+      border-color: #38bdf8;
+    }
+
+    .level-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #475569;
+      display: inline-block;
+      margin-bottom: 2px;
+    }
+
+    /* SYLLABLES */
+    .vowel { color: var(--vowel-red); font-weight: 900; }
+    .consonant { color: var(--consonant-blue); font-weight: 900; }
+
+    .syllables-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .syllable-tile {
+      background: white;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px 4px;
+      text-align: center;
+      font-size: 1.55rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #94a3b8;
+    }
+
+    .syllable-tile:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #94a3b8;
+    }
+
+    .word-image-preview {
+      font-size: 4.5rem;
+      margin: 4px 0 6px;
+      text-align: center;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .slots-container {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 8px 0 14px;
+      flex-wrap: wrap;
+    }
+
+    .syllable-slot {
+      min-width: 75px;
+      height: 65px;
+      border: 3px dashed #94a3b8;
+      border-radius: 14px;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #0369a1;
+      padding: 0 6px;
+    }
+
+    .syllable-slot.filled {
+      border: 3px solid #38bdf8;
+      background: #f0f9ff;
+      box-shadow: 0 3px 0 #0284c7;
+    }
+
+    .syllable-options {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* MATH & FLOATING SHIPS */
+    .math-task-box {
+      background: #f8fafc;
+      border-radius: 18px;
+      border: 2px solid #e2e8f0;
+      padding: 14px 8px;
+      text-align: center;
+      margin: 6px 0 14px;
+    }
+
+    .math-equation {
+      font-size: 2.2rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #1e293b;
+      flex-wrap: wrap;
+    }
+
+    .math-box-gap {
+      width: 54px;
+      height: 54px;
+      border: 3px dashed #0284c7;
+      border-radius: 12px;
+      background: #e0f2fe;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #0369a1;
+      font-size: 2rem;
+      font-weight: 900;
+    }
+
+    .math-options-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+
+    .math-opt-btn {
+      background: white;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 10px 4px;
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: #0f172a;
+      box-shadow: 0 4px 0 #94a3b8;
+      cursor: pointer;
+    }
+
+    .math-opt-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #94a3b8;
+    }
+
+    /* SEA & SHIPS STAGE */
+    .sea-stage {
+      width: 100%;
+      height: 220px;
+      background: linear-gradient(180deg, #bae6fd 0%, #38bdf8 45%, #0284c7 100%);
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      border: 4px solid #0369a1;
+      margin-bottom: 12px;
+    }
+
+    .wave {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 200%;
+      height: 40px;
+      background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,0 C150,90 350,-40 500,45 C650,130 900,10 1200,50 L1200,120 L0,120 Z" fill="%230284c7" opacity="0.6"/></svg>') repeat-x;
+      animation: wave-anim 8s linear infinite;
+    }
+
+    .wave.front {
+      height: 30px;
+      background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,20 C200,80 400,0 600,50 C800,100 1000,10 1200,40 L1200,120 L0,120 Z" fill="%230369a1" opacity="0.9"/></svg>') repeat-x;
+      animation: wave-anim 5s linear infinite reverse;
+      z-index: 10;
+    }
+
+    .lighthouse-port {
+      position: absolute;
+      right: 10px;
+      bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 12;
+    }
+
+    .port-target-circle {
+      background: #fef08a;
+      border: 4px solid #ca8a04;
+      border-radius: 50%;
+      width: 70px;
+      height: 70px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .port-target-circle span.label {
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: #854d0e;
+      text-transform: uppercase;
+    }
+
+    .port-target-circle span.val {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: #713f12;
+      line-height: 1;
+    }
+
+    .floating-ship {
+      position: absolute;
+      bottom: 28px;
+      left: 10px;
+      transition: left 1.3s ease-in-out, transform 1s ease;
+      z-index: 8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .ship-body {
+      background: #78350f;
+      border: 3px solid #451a03;
+      border-radius: 0 0 35px 25px;
+      width: 140px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ship-deck-numbers {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      background: #fef3c7;
+      border: 2px solid #b45309;
+      border-radius: 10px;
+      padding: 2px 8px;
+    }
+
+    .ship-num { font-size: 1.35rem; font-weight: 900; color: #78350f; }
+    .ship-sign-placeholder { font-size: 1.35rem; font-weight: 900; color: #0284c7; min-width: 18px; text-align: center; }
+
+    .ship-mast {
+      width: 6px;
+      height: 46px;
+      background: #522504;
+      position: relative;
+      margin-bottom: -3px;
+    }
+
+    .ship-sail {
+      position: absolute;
+      top: 4px;
+      left: 6px;
+      width: 0;
+      height: 0;
+      border-top: 18px solid transparent;
+      border-bottom: 18px solid transparent;
+      border-left: 30px solid #ffffff;
+    }
+
+    .ship-operators-box { display: flex; gap: 16px; justify-content: center; }
+
+    .btn-operator {
+      width: 80px;
+      height: 72px;
+      font-size: 2.6rem;
+      font-weight: 900;
+      border-radius: 18px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-plus { background: #4ade80; color: #14532d; box-shadow: 0 6px 0 #16a34a; }
+    .btn-minus { background: #f87171; color: #7f1d1d; box-shadow: 0 6px 0 #dc2626; }
+
+    /* ========================================================= */
+    /* KALIGRAFIA Z PRECYZYJNĄ WALIDACJĄ KAŻDEGO POCIĄGNIĘCIA    */
+    /* ========================================================= */
+    .tracing-controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      width: 100%;
+    }
+
+    .crayon-palette {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .crayon-color {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid white;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      transition: transform 0.15s;
+    }
+
+    .crayon-color.active {
+      transform: scale(1.25);
+      border-color: #1e293b;
+    }
+
+    .trace-progress-wrap {
+      width: 100%;
+      background: #e2e8f0;
+      border-radius: 10px;
+      height: 10px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .trace-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #22c55e);
+      border-radius: 10px;
+      transition: width 0.15s;
+    }
+
+    /* Wskaźniki poszczególnych kresek (np. Kreska 1: ✓, Kreska 2: ✓, Kreska 3: ...) */
+    .stroke-badges-row {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stroke-badge {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: #64748b;
+      border: 1px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .stroke-badge.done {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #86efac;
+    }
+
+    .stroke-badge.missing {
+      background: #fef08a;
+      color: #854d0e;
+      border-color: #eab308;
+      animation: pulse-border 1.5s infinite;
+    }
+
+    .tracing-canvas-container {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      height: 270px;
+      margin: 0 auto;
+      background: #fffbeb;
+      border: 3px solid #d97706;
+      border-radius: 20px;
+      box-shadow: 0 8px 16px rgba(217, 119, 6, 0.15);
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    .notebook-lines {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nb-top-space { height: 45px; }
+    .nb-line-top { width: 100%; height: 2px; background: #94a3b8; }
+    .nb-middle-zone {
+      width: 100%;
+      height: 165px;
+      background: rgba(254, 240, 138, 0.45);
+      border-bottom: 2px solid #0284c7;
+    }
+    .nb-line-bottom { width: 100%; height: 2px; background: #cbd5e1; margin-top: 45px; }
+
+    #tracingCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+      cursor: crosshair;
+    }
+
+    .tracing-selector-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      width: 100%;
+      padding: 4px 2px 8px;
+      margin-bottom: 6px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .trace-tab {
+      background: white;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      cursor: pointer;
+      min-width: 42px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .trace-tab.active {
+      background: #c084fc;
+      color: white;
+      border-color: #9333ea;
+      box-shadow: 0 3px 0 #7e22ce;
+    }
+
+    /* MODAL: PROFIL GRACZA */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+
+    .modal-overlay.active { display: flex; }
+
+    .modal-card {
+      background: white;
+      border-radius: 24px;
+      padding: 18px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: 0 16px 32px rgba(0,0,0,0.25);
+      animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .users-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 200px;
+      overflow-y: auto;
+      margin: 10px 0;
+    }
+
+    .user-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      cursor: pointer;
+    }
+
+    .user-list-item.selected {
+      border-color: #0284c7;
+      background: #f0f9ff;
+    }
+
+    .avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin: 8px 0;
+    }
+
+    .avatar-opt {
+      font-size: 1.7rem;
+      padding: 4px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: center;
+      border: 2px solid transparent;
+      background: #f1f5f9;
+    }
+
+    .avatar-opt.selected { border-color: #0284c7; background: #e0f2fe; }
+
+    /* NAKLEJKI */
+    .stickers-shelf {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+      margin: 10px 0;
+    }
+
+    .sticker-card {
+      background: white;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 8px 4px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .sticker-card.unlocked {
+      border-color: #fb7185;
+      background: #fff1f2;
+      box-shadow: 0 4px 10px rgba(251, 113, 133, 0.2);
+      cursor: pointer;
+    }
+
+    .sticker-card.locked { opacity: 0.5; filter: grayscale(0.8); }
+
+    .sticker-board {
+      width: 100%;
+      height: 220px;
+      border: 3px dashed #f43f5e;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #e0f2fe 0%, #dcfce7 100%);
+      position: relative;
+      overflow: hidden;
+      margin-top: 10px;
+      touch-action: none;
+    }
+
+    .board-placed-sticker {
+      position: absolute;
+      font-size: 3rem;
+      cursor: move;
+      touch-action: none;
+    }
+
+    /* MULTIPLAYER */
+    .split-arena {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .player-station {
+      background: white;
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border: 2px solid transparent;
+    }
+
+    .player-station.p1 { border-color: #38bdf8; background: #f0f9ff; }
+    .player-station.p2 { border-color: #facc15; background: #fefce8; }
+
+    .race-track {
+      width: 100%;
+      height: 52px;
+      background: #bae6fd;
+      border-radius: 12px;
+      border: 2px solid #0284c7;
+      position: relative;
+      margin: 6px 0;
+      display: flex;
+      align-items: center;
+      padding: 0 6px;
+      overflow: hidden;
+    }
+
+    .race-ship {
+      position: absolute;
+      font-size: 1.7rem;
+      transition: left 0.4s ease-out;
+      bottom: 6px;
+    }
+
+    .race-island { position: absolute; right: 6px; font-size: 1.9rem; }
+
+    /* Toast Banner */
+    .feedback-banner {
+      margin-top: 10px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      padding: 8px 12px;
+      border-radius: 14px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      justify-content: center;
+      text-align: center;
+      animation: popIn 0.2s ease-out;
+    }
+
+    .feedback-banner.success { display: flex; background: #dcfce7; color: #15803d; border: 2px solid #86efac; }
+    .feedback-banner.retry { display: flex; background: #fee2e2; color: #b91c1c; border: 2px solid #fca5a5; }
+
+    #fxCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    @keyframes wave-anim { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes popIn { 0% { transform: scale(0.7); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes pulse-border { 0%, 100% { border-color: #eab308; } 50% { border-color: #f97316; } }
+  </style>
+</head>
+<body>
+
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Górny pasek nawigacji -->
+  <header>
+    <div class="header-left">
+      <div class="user-profile-badge" onclick="app.openProfilesModal()" title="Zmień profil">
+        <div class="user-avatar-circle" id="headerUserAvatar">🦁</div>
+        <span id="headerUserName">Pierwszak</span>
+        <span style="font-size: 0.75rem; color: #64748b;">▼</span>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="stars-counter" onclick="app.showStickersMenu()" title="Złote gwiazdki">
+        ⭐ <span id="starsCount">0</span>
+      </div>
+      <button class="btn-icon" id="toggleVoiceBtn" title="Lektor">🗣️</button>
+      <button class="btn-icon" id="toggleSoundBtn" title="Dźwięki">🔊</button>
+      <button class="btn-icon" onclick="app.showHome()" title="Menu">🏠</button>
+    </div>
+  </header>
+
+  <!-- Modal profili graczy -->
+  <div id="profilesModal" class="modal-overlay">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 style="font-weight:900; color:#0369a1; font-size:1.25rem;">Wybierz Ucznia 🎓</h3>
+        <button class="btn-icon" onclick="app.closeProfilesModal()">✕</button>
+      </div>
+
+      <div class="users-list" id="usersList"></div>
+
+      <div style="margin-top:12px; border-top:2px dashed #cbd5e1; padding-top:10px;">
+        <h4 style="font-weight:800; font-size:0.95rem; color:#475569; margin-bottom:6px;">+ Nowy profil:</h4>
+        <input type="text" id="newUserNameInput" placeholder="Imię (np. Kacper)" style="width:100%; padding:8px 12px; border-radius:12px; border:2px solid #cbd5e1; font-size:1.05rem; font-weight:800; margin-bottom:6px;">
+        
+        <div style="font-size:0.8rem; font-weight:700; color:#64748b;">Wybierz awatar:</div>
+        <div class="avatar-grid" id="avatarSelector">
+          <div class="avatar-opt selected" onclick="app.selectAvatar('🦁', this)">🦁</div>
+          <div class="avatar-opt" onclick="app.selectAvatar('🦄', this)">🦄</div>
+          <div class="avatar-opt" onclick="app.selectAvatar('🚀', this)">🚀</div>
+          <div class="avatar-opt" onclick="app.selectAvatar('🐱', this)">🐱</div>
+          <div class="avatar-opt" onclick="app.selectAvatar('🦖', this)">🦖</div>
+          <div class="avatar-opt" onclick="app.selectAvatar('🏎️', this)">🏎️</div>
+        </div>
+
+        <button class="fun-btn btn-green" style="width:100%; padding:8px; font-size:0.95rem; margin-top:6px;" onclick="app.createUserProfile()">
+          Zapisz i Graj! ✨
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 1: GŁÓWNY HUB WYBORU                               -->
+    <!-- ========================================================= -->
+    <div id="screen-home" class="screen active">
+      <div class="hero-title">
+        <h2>Cześć <span id="heroUserName">Pierwszaku</span>! 🚀</h2>
+        <p>W co dzisiaj gramy?</p>
+      </div>
+
+      <div class="hub-grid">
+        <div class="hub-box syllables" onclick="app.showSyllablesMenu()">
+          <div class="hub-box-icon">📖</div>
+          <div class="hub-box-content">
+            <h3>Kraina Sylab</h3>
+            <p>Sylaby otwarte, wyrazy 3-sylabowe i dwuznaki (SZ, CZ, RZ)!</p>
+          </div>
+          <div style="font-size:1.3rem;">➔</div>
+        </div>
+
+        <div class="hub-box math" onclick="app.showMathMenu()">
+          <div class="hub-box-icon">🧮</div>
+          <div class="hub-box-content">
+            <h3>Wyspa Matematyki</h3>
+            <p>Działania do 10, do 20 z progiem oraz 3 składniki!</p>
+          </div>
+          <div style="font-size:1.3rem;">➔</div>
+        </div>
+
+        <div class="hub-box tracing" onclick="app.showTracingMenu()">
+          <div class="hub-box-icon">✍️</div>
+          <div class="hub-box-content">
+            <h3>Pisanie po Śladzie</h3>
+            <p>Pełna kaligrafia: zaliczenie po napisaniu wszystkich kresek!</p>
+          </div>
+          <div style="font-size:1.3rem;">➔</div>
+        </div>
+
+        <div class="hub-box multiplayer" onclick="app.showMultiplayerMenu()">
+          <div class="hub-box-icon">👥</div>
+          <div class="hub-box-content">
+            <h3>Morski Wyścig</h3>
+            <p>Turniej na 1 telefonie lub na dwóch urządzeniach!</p>
+          </div>
+          <div style="font-size:1.3rem;">➔</div>
+        </div>
+
+        <div class="hub-box stickers" onclick="app.showStickersMenu()">
+          <div class="hub-box-icon">🌟</div>
+          <div class="hub-box-content">
+            <h3>Piórnik z Naklejkami</h3>
+            <p>Kolekcja naklejek i tworzenie własnych kolaży.</p>
+          </div>
+          <div style="font-size:1.3rem;">➔</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 2: SYLABY - POZIOMY I TRUDNOŚĆ                     -->
+    <!-- ========================================================= -->
+    <div id="screen-syllables-menu" class="screen">
+      <div class="section-header">
+        <button class="fun-btn btn-primary" onclick="app.showHome()" style="font-size:0.85rem; padding:6px 12px;">⬅️ Wróć</button>
+        <h3 style="font-size:1.25rem; color:#0284c7; font-weight:900;">📖 Kraina Sylab</h3>
+        <div></div>
+      </div>
+
+      <!-- Wybór Trudności Sylab -->
+      <div class="difficulty-selector-bar">
+        <button class="diff-pill active" id="diffSylEasy" onclick="app.setSyllablesDifficulty('easy')">Otwarte (Łatwe)</button>
+        <button class="diff-pill" id="diffSylMed" onclick="app.setSyllablesDifficulty('medium')">3-sylabowe</button>
+        <button class="diff-pill" id="diffSylHard" onclick="app.setSyllablesDifficulty('hard')">Dwuznaki ⭐</button>
+      </div>
+
+      <div class="level-cards">
+        <div class="level-card" onclick="app.startSyllableLevel(1)">
+          <div style="font-size:2.2rem;">🔤</div>
+          <div>
+            <span class="level-badge" style="background:#e0f2fe; color:#0369a1;">Poziom 1</span>
+            <h4 style="font-size:1.1rem; font-weight:900;">Sylabowy Odkrywca</h4>
+            <p style="font-size:0.8rem; color:#64748b;">Klikaj i słuchaj wymowy sylab z podziałem barwnym.</p>
+          </div>
+        </div>
+        <div class="level-card" onclick="app.startSyllableLevel(2)">
+          <div style="font-size:2.2rem;">🧩</div>
+          <div>
+            <span class="level-badge" style="background:#fef08a; color:#854d0e;">Poziom 2</span>
+            <h4 style="font-size:1.1rem; font-weight:900;">Złóż Słowo</h4>
+            <p style="font-size:0.8rem; color:#64748b;">Układaj całe słowa z klocków sylabowych.</p>
+          </div>
+        </div>
+        <div class="level-card" onclick="app.startSyllableLevel(3)">
+          <div style="font-size:2.2rem;">🕵️</div>
+          <div>
+            <span class="level-badge" style="background:#fce7f3; color:#9d174d;">Poziom 3</span>
+            <h4 style="font-size:1.1rem; font-weight:900;">Brakująca Sylaba</h4>
+            <p style="font-size:0.8rem; color:#64748b;">Rozpoznaj lukę w wyrazie i wstaw pasujący klocek.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: GRA SYLABY -->
+    <div id="screen-syllables-game" class="screen">
+      <div class="fun-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <button class="fun-btn btn-primary" onclick="app.showSyllablesMenu()" style="font-size:0.8rem; padding:4px 10px;">⬅️ Poziomy</button>
+          <span id="syl-game-title" style="font-weight:900; color:#0284c7; font-size:1.05rem;">Sylaby</span>
+          <button class="btn-icon" onclick="app.replayCurrentVoice()">🔁</button>
+        </div>
+
+        <div id="syl-mode-explorer" style="display:none;">
+          <p style="text-align:center; color:#475569; font-size:0.85rem; font-weight:700; margin-bottom:6px;">
+            Kliknij sylabę, by posłuchać!
+          </p>
+          <div class="syllables-grid" id="syllablesGrid"></div>
+        </div>
+
+        <div id="syl-mode-puzzle" style="display:none; text-align:center;">
+          <div class="word-image-preview" id="puzzleImage">🐱</div>
+          <div class="slots-container" id="puzzleSlots"></div>
+          <p style="color:#64748b; font-weight:800; font-size:0.85rem; margin-bottom:8px;" id="puzzlePrompt">Wybierz sylabę:</p>
+          <div class="syllable-options" id="puzzleOptions"></div>
+        </div>
+
+        <div id="sylFeedback" class="feedback-banner"></div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 4: MATEMATYKA - POZIOMY I TRUDNOŚĆ                 -->
+    <!-- ========================================================= -->
+    <div id="screen-math-menu" class="screen">
+      <div class="section-header">
+        <button class="fun-btn btn-accent" onclick="app.showHome()" style="font-size:0.85rem; padding:6px 12px;">⬅️ Wróć</button>
+        <h3 style="font-size:1.25rem; color:#d97706; font-weight:900;">🧮 Wyspa Matematyki</h3>
+        <div></div>
+      </div>
+
+      <!-- Wybór Trudności Matematyki -->
+      <div class="difficulty-selector-bar">
+        <button class="diff-pill active accent" id="diffMathEasy" onclick="app.setMathDifficulty('easy')">Zakres do 10</button>
+        <button class="diff-pill" id="diffMathMed" onclick="app.setMathDifficulty('medium')">Do 20 (Próg)</button>
+        <button class="diff-pill" id="diffMathHard" onclick="app.setMathDifficulty('hard')">Mistrz (3 liczby) ⭐</button>
+      </div>
+
+      <div class="level-cards">
+        <div class="level-card" onclick="app.startMathLevel(1)">
+          <div style="font-size:2.2rem;">➕</div>
+          <div>
+            <span class="level-badge" style="background:#fef08a; color:#854d0e;">Poziom 1</span>
+            <h4 style="font-size:1.1rem; font-weight:900;">Oblicz Wynik</h4>
+            <p style="font-size:0.8rem; color:#64748b;">Dodawanie i odejmowanie z kropkami pomocniczymi.</p>
+          </div>
+        </div>
+        <div class="level-card" onclick="app.startMathLevel(2)">
+          <div style="font-size:2.2rem;">🔍</div>
+          <div>
+            <span class="level-badge" style="background:#e0f2fe; color:#0369a1;">Poziom 2</span>
+            <h4 style="font-size:1.1rem; font-weight:900;">Tajemnicze Okienko</h4>
+            <p style="font-size:0.8rem; color:#64748b;">Równania z brakującą liczbą.</p>
+          </div>
+        </div>
+        <div class="level-card" onclick="app.startMathLevel(3)">
+          <div style="font-size:2.2rem;">⛵</div>
+          <div>
+            <span class="level-badge" style="background:#dcfce7; color:#166534;">Poziom 3</span>
+            <h4 style="font-size:1.1rem; font-weight:900;">Pływające Statki</h4>
+            <p style="font-size:0.8rem; color:#64748b;">Wybierz znak (+ lub −), by statek dopłynął do portu!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 5: GRA MATEMATYKA (POZIOM 1 & 2) -->
+    <div id="screen-math-game" class="screen">
+      <div class="fun-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <button class="fun-btn btn-accent" onclick="app.showMathMenu()" style="font-size:0.8rem; padding:4px 10px;">⬅️ Poziomy</button>
+          <span id="math-game-title" style="font-weight:900; color:#b45309; font-size:1.05rem;">Zadanie</span>
+          <button class="btn-icon" onclick="app.replayCurrentVoice()">🔁</button>
+        </div>
+
+        <div class="math-task-box">
+          <div class="math-equation" id="mathEquationArea"></div>
+          <div style="margin-top:8px;">
+            <button class="fun-btn" style="background:#f1f5f9; color:#475569; font-size:0.8rem; padding:4px 10px; box-shadow:none; border:1px solid #cbd5e1; min-height:32px;" onclick="app.toggleHelperDots()">
+              💡 Kropki pomocnicze
+            </button>
+            <div id="helperDotsArea" style="display:none;"></div>
+          </div>
+        </div>
+
+        <div class="math-options-grid" id="mathOptionsGrid"></div>
+        <div id="mathFeedback" class="feedback-banner"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN 6: GRA MATEMATYKA: PŁYWAJĄCE STATKI -->
+    <div id="screen-ship-game" class="screen">
+      <div class="fun-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <button class="fun-btn btn-green" onclick="app.showMathMenu()" style="font-size:0.8rem; padding:4px 10px;">⬅️ Poziomy</button>
+          <span style="font-weight:900; color:#0284c7; font-size:1.05rem;">⛵ Pływające Statki</span>
+          <button class="btn-icon" onclick="app.replayCurrentVoice()">🔁</button>
+        </div>
+
+        <div class="sea-stage" id="seaStage">
+          <div class="lighthouse-port">
+            <div class="port-target-circle">
+              <span class="label">Port</span>
+              <span class="val" id="portTargetValue">8</span>
+            </div>
+            <div style="font-size:1.8rem; margin-top:-6px;">🏰</div>
+          </div>
+
+          <div class="floating-ship" id="shipElement">
+            <div class="ship-mast"><div class="ship-sail"></div><div class="ship-flag">🚩</div></div>
+            <div class="ship-body">
+              <div class="ship-deck-numbers">
+                <span class="ship-num" id="shipNumA">5</span>
+                <span class="ship-sign-placeholder" id="shipSignPlaceholder">?</span>
+                <span class="ship-num" id="shipNumB">3</span>
+              </div>
+            </div>
+          </div>
+          <div class="wave"></div>
+          <div class="wave front"></div>
+        </div>
+
+        <p style="font-size:0.95rem; font-weight:800; color:#1e293b; text-align:center; margin-bottom:6px;">
+          Jaki znak ma mieć statek?
+        </p>
+        <div class="ship-operators-box">
+          <button class="btn-operator btn-plus" onclick="app.submitShipOperator('+')">+</button>
+          <button class="btn-operator btn-minus" onclick="app.submitShipOperator('-')">−</button>
+        </div>
+        <div id="shipFeedback" class="feedback-banner"></div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 7: MODUŁ KALIGRAFII - PEŁNY WALIDATOR WSZYSTKICH KRESEK -->
+    <!-- ========================================================= -->
+    <div id="screen-tracing" class="screen">
+      <div class="fun-card">
+        <div class="section-header" style="margin-bottom:4px;">
+          <button class="fun-btn btn-purple" onclick="app.showHome()" style="font-size:0.8rem; padding:4px 10px;">⬅️ Menu</button>
+          <span style="font-weight:900; color:#9333ea; font-size:1.1rem;">✍️ Pisanie po Śladzie</span>
+          <button class="btn-icon" onclick="app.replayCurrentVoice()">🔁</button>
+        </div>
+
+        <div style="display:flex; gap:6px; justify-content:center; margin-bottom:4px;">
+          <button class="fun-btn btn-purple" id="btnTraceLetters" style="font-size:0.8rem; padding:4px 12px; min-height:32px;" onclick="app.setTracingCategory('letters')">🔤 Litery</button>
+          <button class="fun-btn btn-accent" id="btnTraceNumbers" style="font-size:0.8rem; padding:4px 12px; min-height:32px;" onclick="app.setTracingCategory('numbers')">🔢 Cyfry</button>
+        </div>
+
+        <div class="tracing-selector-tabs" id="tracingTabs"></div>
+
+        <!-- Pasek postępu całości litery -->
+        <div class="trace-progress-wrap">
+          <div class="trace-progress-bar" id="traceProgressBar"></div>
+        </div>
+
+        <!-- Wskaźniki każdej kreski litery z osobna -->
+        <div class="stroke-badges-row" id="strokeBadgesRow"></div>
+
+        <div class="tracing-controls-bar">
+          <div class="crayon-palette">
+            <div class="crayon-color active" style="background:#2563eb;" onclick="app.setTraceColor('#2563eb', this)"></div>
+            <div class="crayon-color" style="background:#e11d48;" onclick="app.setTraceColor('#e11d48', this)"></div>
+            <div class="crayon-color" style="background:#16a34a;" onclick="app.setTraceColor('#16a34a', this)"></div>
+            <div class="crayon-color" style="background:#ea580c;" onclick="app.setTraceColor('#ea580c', this)"></div>
+          </div>
+          <button class="fun-btn" style="background:#f1f5f9; color:#475569; font-size:0.8rem; padding:4px 10px; box-shadow:none; border:1px solid #cbd5e1; min-height:32px;" onclick="app.clearTraceCanvas()">
+            🧹 Od nowa
+          </button>
+        </div>
+
+        <!-- Kanwa szkolna -->
+        <div class="tracing-canvas-container" id="traceContainer">
+          <div class="notebook-lines">
+            <div class="nb-top-space"></div>
+            <div class="nb-line-top"></div>
+            <div class="nb-middle-zone"></div>
+            <div class="nb-line-bottom"></div>
+          </div>
+          <canvas id="tracingCanvas" width="360" height="270"></canvas>
+        </div>
+
+        <div id="traceFeedback" class="feedback-banner"></div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 8: ALBUM NAKLEJEK                                  -->
+    <!-- ========================================================= -->
+    <div id="screen-stickers" class="screen">
+      <div class="fun-card">
+        <div class="section-header">
+          <button class="fun-btn btn-rose" onclick="app.showHome()" style="font-size:0.8rem; padding:4px 10px;">⬅️ Menu</button>
+          <span style="font-weight:900; color:#e11d48; font-size:1.1rem;">🌟 Piórnik z Naklejkami</span>
+          <div style="font-weight:800; font-size:0.95rem; color:#b45309;">⭐ <span id="stickersStarsCount">0</span></div>
+        </div>
+
+        <p style="text-align:center; color:#64748b; font-size:0.8rem; font-weight:700;">
+          Kliknij odblokowaną naklejkę, by przykleić ją na tablicę!
+        </p>
+
+        <div class="stickers-shelf" id="stickersShelf"></div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+          <h4 style="font-weight:900; font-size:0.9rem; color:#1e293b;">🎨 Twoja Tablica:</h4>
+          <button class="fun-btn" style="background:#fee2e2; color:#b91c1c; font-size:0.75rem; padding:3px 8px; box-shadow:none; border:1px solid #fca5a5; min-height:28px;" onclick="app.clearStickerBoard()">
+            Wyczyść
+          </button>
+        </div>
+        <div class="sticker-board" id="stickerBoard"></div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 9: MULTIPLAYER                                     -->
+    <!-- ========================================================= -->
+    <div id="screen-multiplayer" class="screen">
+      <div class="fun-card">
+        <div class="section-header">
+          <button class="fun-btn btn-green" onclick="app.showHome()" style="font-size:0.8rem; padding:4px 10px;">⬅️ Menu</button>
+          <span style="font-weight:900; color:#16a34a; font-size:1.1rem;">👥 Morski Wyścig</span>
+          <button class="btn-icon" onclick="app.replayCurrentVoice()">🔁</button>
+        </div>
+
+        <div style="display:flex; gap:6px; justify-content:center; margin-bottom:10px; width:100%;">
+          <button class="fun-btn btn-green" id="btnModeSplit" style="font-size:0.75rem; padding:6px 8px; min-height:34px;" onclick="app.setMultiplayerMode('split')">📱 1 Telefon</button>
+          <button class="fun-btn btn-accent" id="btnModeTurn" style="font-size:0.75rem; padding:6px 8px; min-height:34px;" onclick="app.setMultiplayerMode('turn')">🔄 Tury</button>
+          <button class="fun-btn btn-purple" id="btnModeP2P" style="font-size:0.75rem; padding:6px 8px; min-height:34px;" onclick="app.setMultiplayerMode('p2p')">🌐 2 Telefony</button>
+        </div>
+
+        <div id="p2pSetupPanel" style="display:none; background:#f0fdf4; border:2px solid #86efac; border-radius:14px; padding:10px; text-align:center; margin-bottom:10px;">
+          <div style="font-size:0.75rem; font-weight:700; color:#166534;">Kod Twojego pokoju:</div>
+          <div style="font-size:1.3rem; font-weight:900; color:#15803d; letter-spacing:2px; margin:2px 0;" id="myRoomCode">...</div>
+          <div style="display:flex; gap:6px; justify-content:center;">
+            <input type="text" id="joinRoomInput" placeholder="KOD" style="font-size:0.95rem; font-weight:900; text-transform:uppercase; width:100px; padding:4px; border-radius:8px; border:2px solid #cbd5e1; text-align:center;">
+            <button class="fun-btn btn-green" style="font-size:0.8rem; padding:4px 10px; min-height:30px;" onclick="app.joinP2PRoom()">Połącz</button>
+          </div>
+          <div id="p2pStatus" style="font-size:0.75rem; font-weight:700; color:#0284c7; margin-top:4px;">Czekam na połączenie...</div>
+        </div>
+
+        <div class="split-arena" id="multiArena">
+          <div class="player-station p1">
+            <div style="display:flex; justify-content:space-between; width:100%; font-weight:900; font-size:0.9rem;">
+              <span style="color:#0284c7;">🚢 Gracz 1</span>
+              <span>Punkty: <span id="p1Score" style="color:#0284c7;">0</span> / 5</span>
+            </div>
+            <div class="race-track">
+              <div class="race-ship" id="p1Ship" style="left:8px;">🚢</div>
+              <div class="race-island">🏝️</div>
+            </div>
+            <div class="math-task-box" style="width:100%; padding:6px; margin:4px 0 6px;">
+              <div class="math-equation" id="p1Equation" style="font-size:1.6rem;">? + ? = ?</div>
+            </div>
+            <div class="math-options-grid" id="p1Options"></div>
+          </div>
+
+          <div class="player-station p2">
+            <div style="display:flex; justify-content:space-between; width:100%; font-weight:900; font-size:0.9rem;">
+              <span style="color:#d97706;">⛵ Gracz 2</span>
+              <span>Punkty: <span id="p2Score" style="color:#d97706;">0</span> / 5</span>
+            </div>
+            <div class="race-track">
+              <div class="race-ship" id="p2Ship" style="left:8px;">⛵</div>
+              <div class="race-island">🏝️</div>
+            </div>
+            <div class="math-task-box" style="width:100%; padding:6px; margin:4px 0 6px;">
+              <div class="math-equation" id="p2Equation" style="font-size:1.6rem;">? + ? = ?</div>
+            </div>
+            <div class="math-options-grid" id="p2Options"></div>
+          </div>
+        </div>
+
+        <div id="multiFeedback" class="feedback-banner"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    /**
+     * Wesoła Szkoła Pierwszaka - Pełna Wersja z Rygorystyczną Kaligrafią i Zróżnicowanym Poziomem Trudności
+     */
+
+    // =========================================================
+    // 1. SILNIK DŹWIĘKÓW I FAJERWERKÓW
+    // =========================================================
+    class FXEngine {
+      constructor(canvasId) {
+        this.canvas = document.getElementById(canvasId);
+        this.ctx = this.canvas.getContext('2d');
+        this.rockets = [];
+        this.sparks = [];
+        this.animId = null;
+        this.audioCtx = null;
+        this.soundEnabled = true;
+        this.voiceEnabled = true;
+        this.lastSpoken = "";
+
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+      }
+
+      resize() {
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+      }
+
+      initAudio() {
+        if (!this.audioCtx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) this.audioCtx = new AudioContext();
+        }
+        if (this.audioCtx && this.audioCtx.state === 'suspended') {
+          this.audioCtx.resume();
+        }
+      }
+
+      playSuccess() {
+        if (!this.soundEnabled) return;
+        this.initAudio();
+        if (!this.audioCtx) return;
+        const now = this.audioCtx.currentTime;
+        [523.25, 659.25, 783.99, 1046.50].forEach((freq, i) => {
+          const osc = this.audioCtx.createOscillator();
+          const gain = this.audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + i * 0.07);
+          gain.gain.setValueAtTime(0.18, now + i * 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.32);
+          osc.connect(gain);
+          gain.connect(this.audioCtx.destination);
+          osc.start(now + i * 0.07);
+          osc.stop(now + i * 0.07 + 0.33);
+        });
+      }
+
+      playRetry() {
+        if (!this.soundEnabled) return;
+        this.initAudio();
+        if (!this.audioCtx) return;
+        const now = this.audioCtx.currentTime;
+        const osc = this.audioCtx.createOscillator();
+        const gain = this.audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(290, now);
+        osc.frequency.exponentialRampToValueAtTime(150, now + 0.28);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
+        osc.connect(gain);
+        gain.connect(this.audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.29);
+      }
+
+      playClick() {
+        if (!this.soundEnabled) return;
+        this.initAudio();
+        if (!this.audioCtx) return;
+        const osc = this.audioCtx.createOscillator();
+        const gain = this.audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(650, this.audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.07, this.audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, this.audioCtx.currentTime + 0.07);
+        osc.connect(gain);
+        gain.connect(this.audioCtx.destination);
+        osc.start();
+        osc.stop(this.audioCtx.currentTime + 0.07);
+      }
+
+      speak(text, priority = false) {
+        this.lastSpoken = text;
+        if (!this.voiceEnabled || !('speechSynthesis' in window)) return;
+        if (priority) window.speechSynthesis.cancel();
+        const ut = new SpeechSynthesisUtterance(text);
+        ut.lang = 'pl-PL';
+        ut.rate = 0.94;
+        ut.pitch = 1.15;
+        window.speechSynthesis.speak(ut);
+      }
+
+      launchFireworks(count = 3) {
+        this.playSuccess();
+        const colors = ['#f43f5e', '#38bdf8', '#facc15', '#4ade80', '#c084fc', '#fb923c'];
+        for (let i = 0; i < count; i++) {
+          setTimeout(() => {
+            const startX = window.innerWidth * 0.15 + Math.random() * (window.innerWidth * 0.7);
+            const targetY = window.innerHeight * 0.15 + Math.random() * (window.innerHeight * 0.35);
+            this.rockets.push({
+              x: startX,
+              y: window.innerHeight,
+              targetY: targetY,
+              vx: (Math.random() - 0.5) * 2,
+              vy: -13 - Math.random() * 3,
+              color: colors[Math.floor(Math.random() * colors.length)]
+            });
+            if (!this.animId) this.animate();
+          }, i * 220);
+        }
+      }
+
+      explodeRocket(rocket) {
+        const sparkCount = 38;
+        for (let i = 0; i < sparkCount; i++) {
+          const angle = (Math.PI * 2 * i) / sparkCount;
+          const speed = Math.random() * 6 + 2;
+          this.sparks.push({
+            x: rocket.x,
+            y: rocket.y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            color: rocket.color,
+            alpha: 1,
+            size: Math.random() * 3.5 + 2,
+            decay: Math.random() * 0.02 + 0.015
+          });
+        }
+      }
+
+      animate() {
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+        for (let i = this.rockets.length - 1; i >= 0; i--) {
+          const r = this.rockets[i];
+          r.x += r.vx;
+          r.y += r.vy;
+          this.ctx.fillStyle = r.color;
+          this.ctx.beginPath();
+          this.ctx.arc(r.x, r.y, 3.5, 0, Math.PI * 2);
+          this.ctx.fill();
+
+          if (r.y <= r.targetY || r.vy >= 0) {
+            this.explodeRocket(r);
+            this.rockets.splice(i, 1);
+          }
+        }
+
+        for (let i = this.sparks.length - 1; i >= 0; i--) {
+          const s = this.sparks[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.vy += 0.15;
+          s.alpha -= s.decay;
+
+          this.ctx.save();
+          this.ctx.globalAlpha = Math.max(0, s.alpha);
+          this.ctx.fillStyle = s.color;
+          this.ctx.beginPath();
+          this.ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+          this.ctx.fill();
+          this.ctx.restore();
+
+          if (s.alpha <= 0) {
+            this.sparks.splice(i, 1);
+          }
+        }
+
+        if (this.rockets.length > 0 || this.sparks.length > 0) {
+          this.animId = requestAnimationFrame(() => this.animate());
+        } else {
+          this.animId = null;
+        }
+      }
+    }
+
+    // =========================================================
+    // 2. BAZA DANYCH KALIGRAFII - PRECYZYJNE KRESKI (STROKES)
+    // Każda kreska (stroke) posiada własną nazwę i ścieżkę
+    // =========================================================
+    const PRECISION_STROKES = {
+      letters: [
+        {
+          char: 'A',
+          strokes: [
+            { name: 'Lewa laska', path: [[120, 210], [180, 50]] },
+            { name: 'Prawa laska', path: [[180, 50], [240, 210]] },
+            { name: 'Poprzeczka', path: [[145, 145], [215, 145]] }
+          ]
+        },
+        {
+          char: 'O',
+          strokes: [
+            { name: 'Owal', path: [[180, 50], [120, 130], [180, 210], [240, 130], [180, 50]] }
+          ]
+        },
+        {
+          char: 'E',
+          strokes: [
+            { name: 'Pionowa laska', path: [[135, 50], [135, 210]] },
+            { name: 'Górna kreska', path: [[135, 50], [230, 50]] },
+            { name: 'Środkowa kreska', path: [[135, 130], [210, 130]] },
+            { name: 'Dolna kreska', path: [[135, 210], [230, 210]] }
+          ]
+        },
+        {
+          char: 'I',
+          strokes: [
+            { name: 'Pionowa laska', path: [[180, 50], [180, 210]] }
+          ]
+        },
+        {
+          char: 'U',
+          strokes: [
+            { name: 'Łuk litery U', path: [[135, 50], [135, 175], [150, 205], [180, 210], [210, 205], [225, 175], [225, 50]] }
+          ]
+        },
+        {
+          char: 'M',
+          strokes: [
+            { name: 'Lewy pion', path: [[125, 210], [125, 50]] },
+            { name: 'Skos w dół', path: [[125, 50], [180, 150]] },
+            { name: 'Skos w górę', path: [[180, 150], [235, 50]] },
+            { name: 'Prawy pion', path: [[235, 50], [235, 210]] }
+          ]
+        },
+        {
+          char: 'P',
+          strokes: [
+            { name: 'Pionowa laska', path: [[135, 210], [135, 50]] },
+            { name: 'Brzuszek litery P', path: [[135, 50], [205, 50], [230, 80], [205, 125], [135, 125]] }
+          ]
+        },
+        {
+          char: 'T',
+          strokes: [
+            { name: 'Poprzeczka na górze', path: [[125, 50], [235, 50]] },
+            { name: 'Pionowa laska', path: [[180, 50], [180, 210]] }
+          ]
+        },
+        {
+          char: 'L',
+          strokes: [
+            { name: 'Kształt litery L', path: [[140, 50], [140, 210], [230, 210]] }
+          ]
+        },
+        {
+          char: 'K',
+          strokes: [
+            { name: 'Pionowa laska', path: [[135, 50], [135, 210]] },
+            { name: 'Górne ramię', path: [[225, 55], [140, 135]] },
+            { name: 'Dolne ramię', path: [[150, 130], [230, 210]] }
+          ]
+        },
+        {
+          char: 'S',
+          strokes: [
+            { name: 'Falka litery S', path: [[225, 80], [195, 50], [160, 50], [135, 80], [150, 125], [210, 140], [230, 175], [195, 210], [145, 210], [130, 180]] }
+          ]
+        }
+      ],
+      numbers: [
+        {
+          char: '1',
+          strokes: [
+            { name: 'Nosek', path: [[135, 105], [180, 50]] },
+            { name: 'Trzonek', path: [[180, 50], [180, 210]] },
+            { name: 'Podstawa', path: [[140, 210], [220, 210]] }
+          ]
+        },
+        {
+          char: '2',
+          strokes: [
+            { name: 'Górny łuk i skos', path: [[135, 90], [165, 50], [215, 50], [235, 85], [225, 120], [135, 210]] },
+            { name: 'Dolna podstawa', path: [[135, 210], [235, 210]] }
+          ]
+        },
+        {
+          char: '3',
+          strokes: [
+            { name: 'Górny brzuszek', path: [[140, 75], [175, 50], [225, 50], [230, 95], [185, 125]] },
+            { name: 'Dolny brzuszek', path: [[185, 125], [230, 155], [225, 205], [175, 210], [135, 185]] }
+          ]
+        },
+        {
+          char: '4',
+          strokes: [
+            { name: 'Skos i poprzeczka', path: [[215, 50], [135, 160], [235, 160]] },
+            { name: 'Pionowy trzonek', path: [[215, 50], [215, 210]] }
+          ]
+        },
+        {
+          char: '5',
+          strokes: [
+            { name: 'Górna kreska', path: [[225, 50], [145, 50]] },
+            { name: 'Pion i brzuszek', path: [[145, 50], [145, 115], [215, 115], [235, 155], [215, 210], [145, 210], [135, 185]] }
+          ]
+        },
+        {
+          char: '6',
+          strokes: [
+            { name: 'Pętla cyfry 6', path: [[215, 60], [165, 95], [135, 155], [160, 210], [215, 210], [235, 170], [215, 130], [140, 140]] }
+          ]
+        },
+        {
+          char: '7',
+          strokes: [
+            { name: 'Daszek i skos', path: [[130, 50], [235, 50], [165, 210]] },
+            { name: 'Poprzeczka', path: [[150, 125], [215, 125]] }
+          ]
+        },
+        {
+          char: '8',
+          strokes: [
+            { name: 'Ósemka', path: [[180, 50], [140, 85], [180, 125], [225, 165], [180, 210], [135, 165], [180, 125], [220, 85], [180, 50]] }
+          ]
+        },
+        {
+          char: '9',
+          strokes: [
+            { name: 'Główka i ogonek', path: [[215, 130], [160, 130], [135, 90], [160, 50], [215, 50], [235, 90], [235, 160], [195, 210], [145, 210]] }
+          ]
+        },
+        {
+          char: '10',
+          strokes: [
+            { name: 'Jedynka', path: [[145, 95], [170, 50], [170, 210]] },
+            { name: 'Zero', path: [[245, 50], [215, 130], [245, 210], [275, 130], [245, 50]] }
+          ]
+        }
+      ]
+    };
+
+    // =========================================================
+    // 3. ROZBUDOWANA BAZA SYLAB I WYRAZÓW (3 POZIOMY TRUDNOŚCI)
+    // =========================================================
+    const SYLLABLE_DATABASE = {
+      easy: {
+        openSyllables: [
+          { cons: 'M', vowel: 'A' }, { cons: 'M', vowel: 'O' }, { cons: 'M', vowel: 'E' }, { cons: 'M', vowel: 'U' },
+          { cons: 'P', vowel: 'A' }, { cons: 'P', vowel: 'O' }, { cons: 'P', vowel: 'E' }, { cons: 'P', vowel: 'U' },
+          { cons: 'B', vowel: 'A' }, { cons: 'B', vowel: 'O' }, { cons: 'B', vowel: 'E' }, { cons: 'B', vowel: 'U' },
+          { cons: 'T', vowel: 'A' }, { cons: 'T', vowel: 'O' }, { cons: 'T', vowel: 'E' }, { cons: 'T', vowel: 'U' },
+          { cons: 'L', vowel: 'A' }, { cons: 'L', vowel: 'O' }, { cons: 'L', vowel: 'E' }, { cons: 'L', vowel: 'U' },
+          { cons: 'K', vowel: 'O' }, { cons: 'K', vowel: 'A' }, { cons: 'D', vowel: 'O' }, { cons: 'D', vowel: 'A' }
+        ],
+        words: [
+          { word: 'KOTEK', emoji: '🐱', syllables: ['KO', 'TEK'], distractors: ['BA', 'MO'] },
+          { word: 'DOMY', emoji: '🏠', syllables: ['DO', 'MY'], distractors: ['KA', 'RE'] },
+          { word: 'RYBA', emoji: '🐟', syllables: ['RY', 'BA'], distractors: ['KO', 'PA'] },
+          { word: 'BALON', emoji: '🎈', syllables: ['BA', 'LON'], distractors: ['SO', 'RA'] },
+          { word: 'MOTYL', emoji: '🦋', syllables: ['MO', 'TYL'], distractors: ['DU', 'TA'] },
+          { word: 'LIZAK', emoji: '🍭', syllables: ['LI', 'ZAK'], distractors: ['RO', 'KU'] },
+          { word: 'SOWA', emoji: '🦉', syllables: ['SO', 'WA'], distractors: ['LA', 'ME'] },
+          { word: 'AUTO', emoji: '🚗', syllables: ['AU', 'TO'], distractors: ['KA', 'LO'] }
+        ]
+      },
+      medium: {
+        openSyllables: [
+          { cons: 'SA', vowel: 'MO' }, { cons: 'CY', vowel: 'TRY' }, { cons: 'BIED', vowel: 'RON' },
+          { cons: 'PA', vowel: 'PU' }, { cons: 'RA', vowel: 'KIE' }, { cons: 'MA', vowel: 'LI' },
+          { cons: 'KO', vowel: 'RO' }, { cons: 'PO', vowel: 'CIĄG' }
+        ],
+        words: [
+          { word: 'SAMOCHÓD', emoji: '🚗', syllables: ['SA', 'MO', 'CHÓD'], distractors: ['BIED', 'LE', 'RA'] },
+          { word: 'CYTRYNA', emoji: '🍋', syllables: ['CY', 'TRY', 'NA'], distractors: ['KO', 'PA', 'MU'] },
+          { word: 'BIEDRONKA', emoji: '🐞', syllables: ['BIED', 'RON', 'KA'], distractors: ['SA', 'TU', 'MO'] },
+          { word: 'PAPUGA', emoji: '🦜', syllables: ['PA', 'PU', 'GA'], distractors: ['LI', 'DO', 'RE'] },
+          { word: 'RAKIETA', emoji: '🚀', syllables: ['RA', 'KIE', 'TA'], distractors: ['PO', 'MA', 'NO'] },
+          { word: 'MALINA', emoji: '🍇', syllables: ['MA', 'LI', 'NA'], distractors: ['CY', 'BA', 'TO'] },
+          { word: 'KORONA', emoji: '👑', syllables: ['KO', 'RO', 'NA'], distractors: ['LE', 'DU', 'PA'] }
+        ]
+      },
+      hard: {
+        openSyllables: [
+          { cons: 'SZA', vowel: 'FA' }, { cons: 'CZE', vowel: 'KO' }, { cons: 'RZE', vowel: 'KA' },
+          { cons: 'CHLEB', vowel: '' }, { cons: 'KRO', vowel: 'KO' }, { cons: 'TRUS', vowel: 'KAW' },
+          { cons: 'GWIAZ', vowel: 'DA' }, { cons: 'DRZE', vowel: 'WO' }
+        ],
+        words: [
+          { word: 'SZAFA', emoji: '🚪', syllables: ['SZA', 'FA'], distractors: ['CZE', 'KO'] },
+          { word: 'CZEKOLADA', emoji: '🍫', syllables: ['CZE', 'KO', 'LA', 'DA'], distractors: ['RZE', 'SZA', 'TRUS'] },
+          { word: 'RZEKA', emoji: '🌊', syllables: ['RZE', 'KA'], distractors: ['CZE', 'LA'] },
+          { word: 'KROKODYL', emoji: '🐊', syllables: ['KRO', 'KO', 'DYL'], distractors: ['SZA', 'DRZE', 'MA'] },
+          { word: 'TRUSKAWKA', emoji: '🍓', syllables: ['TRUS', 'KAW', 'KA'], distractors: ['GWIAZ', 'RO', 'CZE'] },
+          { word: 'GWIAZDA', emoji: '⭐', syllables: ['GWIAZ', 'DA'], distractors: ['SZA', 'PO'] },
+          { word: 'DRZEWO', emoji: '🌳', syllables: ['DRZE', 'WO'], distractors: ['RZE', 'TRUS'] },
+          { word: 'PARASOL', emoji: '☂️', syllables: ['PA', 'RA', 'SOL'], distractors: ['KRO', 'LA'] }
+        ]
+      }
+    };
+
+    const STICKERS_COLLECTION = [
+      { id: 1, name: 'Kosmiczna Rakieta', icon: '🚀', cost: 2 },
+      { id: 2, name: 'Dzielny T-Rex', icon: '🦖', cost: 4 },
+      { id: 3, name: 'Złoty Jednorożec', icon: '🦄', cost: 6 },
+      { id: 4, name: 'Mądry Kiciuś', icon: '🐱', cost: 8 },
+      { id: 5, name: 'Puchar Mistrza', icon: '🏆', cost: 10 },
+      { id: 6, name: 'Królewska Korona', icon: '👑', cost: 12 },
+      { id: 7, name: 'Wesoły Delfin', icon: '🐬', cost: 14 },
+      { id: 8, name: 'Sprytny Robot', icon: '🤖', cost: 16 },
+      { id: 9, name: 'Paleta Artysty', icon: '🎨', cost: 18 },
+      { id: 10, name: 'Dzielny Lew', icon: '🦁', cost: 20 },
+      { id: 11, name: 'Wesoła Gitara', icon: '🎸', cost: 24 },
+      { id: 12, name: 'Badacz UFO', icon: '🛸', cost: 30 }
+    ];
+
+    // =========================================================
+    // 4. GŁÓWNA APLIKACJA
+    // =========================================================
+    class SchoolApp {
+      constructor() {
+        this.fx = new FXEngine('fxCanvas');
+
+        this.loadUsers();
+
+        this.currentScreen = 'screen-home';
+        this.currentSyllableLevel = 1;
+        this.syllablesDifficulty = 'easy'; // easy, medium, hard
+        this.mathDifficulty = 'easy'; // easy (do 10), medium (do 20 próg), hard (3 liczby)
+        this.currentMathLevel = 1;
+
+        this.showHelperDots = false;
+        this.activeWordIndex = 0;
+        this.puzzleFilledSyllables = [];
+        this.mathState = {};
+        this.shipState = {};
+
+        // Kaligrafia
+        this.tracingCategory = 'letters';
+        this.currentTraceIndex = 0;
+        this.traceColor = '#2563eb';
+        this.isDrawing = false;
+        this.strokeSamplePoints = []; // [ stroke0_pts, stroke1_pts, ... ]
+        this.strokeHits = [];         // [ Set(), Set(), ... ]
+        this.isTraceComplete = false;
+
+        // Multiplayer
+        this.multiMode = 'split';
+        this.p1Score = 0;
+        this.p2Score = 0;
+        this.peer = null;
+        this.peerConn = null;
+
+        this.selectedNewAvatar = '🦁';
+
+        this.initDOM();
+        this.initTracingCanvas();
+        this.updateHeaderProfile();
+      }
+
+      // --- ZARZĄDZANIE PROFILAMI ---
+      loadUsers() {
+        const saved = localStorage.getItem('ws_user_profiles_v3');
+        if (saved) {
+          try {
+            const data = JSON.parse(saved);
+            this.users = data.users || [];
+            this.activeUserId = data.activeUserId || (this.users[0] && this.users[0].id);
+          } catch(e) { this.users = []; }
+        }
+
+        if (!this.users || this.users.length === 0) {
+          const defaultUser = {
+            id: 'u_' + Date.now(),
+            name: 'Pierwszak',
+            avatar: '🦁',
+            stars: 0
+          };
+          this.users = [defaultUser];
+          this.activeUserId = defaultUser.id;
+          this.saveUsers();
+        }
+      }
+
+      saveUsers() {
+        localStorage.setItem('ws_user_profiles_v3', JSON.stringify({
+          users: this.users,
+          activeUserId: this.activeUserId
+        }));
+      }
+
+      getActiveUser() {
+        return this.users.find(u => u.id === this.activeUserId) || this.users[0];
+      }
+
+      updateHeaderProfile() {
+        const user = this.getActiveUser();
+        document.getElementById('headerUserAvatar').innerText = user.avatar;
+        document.getElementById('headerUserName').innerText = user.name;
+        document.getElementById('heroUserName').innerText = user.name;
+        document.getElementById('starsCount').innerText = user.stars || 0;
+        document.getElementById('stickersStarsCount').innerText = user.stars || 0;
+      }
+
+      addStars(count = 1) {
+        const user = this.getActiveUser();
+        user.stars = (user.stars || 0) + count;
+        this.saveUsers();
+        this.updateHeaderProfile();
+      }
+
+      openProfilesModal() {
+        this.fx.playClick();
+        this.renderUsersList();
+        document.getElementById('profilesModal').classList.add('active');
+        this.fx.speak("Kto teraz gra? Wybierz swój profil!");
+      }
+
+      closeProfilesModal() {
+        document.getElementById('profilesModal').classList.remove('active');
+      }
+
+      renderUsersList() {
+        const list = document.getElementById('usersList');
+        list.innerHTML = '';
+        this.users.forEach(u => {
+          const isSelected = u.id === this.activeUserId;
+          const item = document.createElement('div');
+          item.className = `user-list-item ${isSelected ? 'selected' : ''}`;
+          item.innerHTML = `
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span style="font-size:1.6rem;">${u.avatar}</span>
+              <div>
+                <div style="font-weight:900; font-size:1.05rem; color:#1e293b;">${u.name}</div>
+                <div style="font-size:0.8rem; font-weight:700; color:#b45309;">⭐ ${u.stars || 0} gwiazdek</div>
+              </div>
+            </div>
+            ${isSelected ? '<span style="color:#0284c7; font-weight:900;">Aktywny ✓</span>' : '<span style="color:#64748b; font-size:0.85rem;">Wybierz ➔</span>'}
+          `;
+          item.onclick = () => {
+            this.activeUserId = u.id;
+            this.saveUsers();
+            this.updateHeaderProfile();
+            this.closeProfilesModal();
+            this.fx.playSuccess();
+            this.fx.speak(`Witaj ${u.name}! Zaczynamy zabawę!`);
+          };
+          list.appendChild(item);
+        });
+      }
+
+      selectAvatar(emoji, el) {
+        this.selectedNewAvatar = emoji;
+        document.querySelectorAll('.avatar-opt').forEach(a => a.classList.remove('selected'));
+        el.classList.add('selected');
+        this.fx.playClick();
+      }
+
+      createUserProfile() {
+        const nameInput = document.getElementById('newUserNameInput');
+        const name = nameInput.value.trim();
+        if (!name) {
+          alert("Wpisz imię dziecka!");
+          return;
+        }
+
+        const newUser = {
+          id: 'u_' + Date.now(),
+          name: name,
+          avatar: this.selectedNewAvatar,
+          stars: 0
+        };
+
+        this.users.push(newUser);
+        this.activeUserId = newUser.id;
+        this.saveUsers();
+        this.updateHeaderProfile();
+        nameInput.value = '';
+        this.closeProfilesModal();
+        this.fx.playSuccess();
+        this.fx.speak(`Witaj w szkole, ${name}!`);
+      }
+
+      initDOM() {
+        document.getElementById('toggleSoundBtn').addEventListener('click', () => {
+          this.fx.soundEnabled = !this.fx.soundEnabled;
+          document.getElementById('toggleSoundBtn').innerText = this.fx.soundEnabled ? '🔊' : '🔇';
+        });
+
+        document.getElementById('toggleVoiceBtn').addEventListener('click', () => {
+          this.fx.voiceEnabled = !this.fx.voiceEnabled;
+          document.getElementById('toggleVoiceBtn').innerText = this.fx.voiceEnabled ? '🗣️' : '🤐';
+        });
+      }
+
+      switchScreen(id) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        const el = document.getElementById(id);
+        if (el) el.classList.add('active');
+        this.currentScreen = id;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      showHome() {
+        this.fx.playClick();
+        this.switchScreen('screen-home');
+        this.fx.speak("Strona główna. Wybierz zabawę!");
+      }
+
+      replayCurrentVoice() {
+        if (this.fx.lastSpoken) this.fx.speak(this.fx.lastSpoken, true);
+      }
+
+      // =======================================================
+      // MODUŁ 1: SYLABY (Z TRUDNOŚCIAMI)
+      // =======================================================
+      showSyllablesMenu() {
+        this.fx.playClick();
+        this.switchScreen('screen-syllables-menu');
+        this.fx.speak("Kraina Sylab. Wybierz trudność i poziom!");
+      }
+
+      setSyllablesDifficulty(diff) {
+        this.syllablesDifficulty = diff;
+        this.fx.playClick();
+        document.getElementById('diffSylEasy').className = `diff-pill ${diff === 'easy' ? 'active' : ''}`;
+        document.getElementById('diffSylMed').className = `diff-pill ${diff === 'medium' ? 'active' : ''}`;
+        document.getElementById('diffSylHard').className = `diff-pill ${diff === 'hard' ? 'active' : ''}`;
+
+        const diffNames = { easy: "otwarte i łatwe", medium: "trzysylabowe", hard: "dwuznaki i zbitki" };
+        this.fx.speak(`Wybrano sylaby: ${diffNames[diff]}`);
+      }
+
+      startSyllableLevel(lvl) {
+        this.fx.playClick();
+        this.currentSyllableLevel = lvl;
+        this.switchScreen('screen-syllables-game');
+        this.clearFeedback('sylFeedback');
+
+        const titleEl = document.getElementById('syl-game-title');
+        const modeExp = document.getElementById('syl-mode-explorer');
+        const modePuz = document.getElementById('syl-mode-puzzle');
+
+        const diffData = SYLLABLE_DATABASE[this.syllablesDifficulty];
+
+        if (lvl === 1) {
+          titleEl.innerText = "Poziom 1: Odkrywca";
+          modeExp.style.display = 'block';
+          modePuz.style.display = 'none';
+          this.renderSyllableExplorer(diffData.openSyllables);
+          this.fx.speak("Klikaj kafelki, by usłyszeć wymowę.");
+        } else if (lvl === 2) {
+          titleEl.innerText = "Poziom 2: Złóż Słowo";
+          modeExp.style.display = 'none';
+          modePuz.style.display = 'block';
+          this.activeWordIndex = 0;
+          this.renderWordPuzzleLevel2();
+        } else {
+          titleEl.innerText = "Poziom 3: Brakująca Sylaba";
+          modeExp.style.display = 'none';
+          modePuz.style.display = 'block';
+          this.activeWordIndex = 0;
+          this.renderWordPuzzleLevel3();
+        }
+      }
+
+      renderSyllableExplorer(list) {
+        const grid = document.getElementById('syllablesGrid');
+        grid.innerHTML = '';
+        list.forEach(s => {
+          const tile = document.createElement('div');
+          tile.className = 'syllable-tile';
+          tile.innerHTML = `<span class="consonant">${s.cons}</span><span class="vowel">${s.vowel}</span>`;
+          tile.onclick = () => {
+            this.fx.playClick();
+            this.fx.speak(s.cons + s.vowel, true);
+          };
+          grid.appendChild(tile);
+        });
+      }
+
+      renderWordPuzzleLevel2() {
+        this.clearFeedback('sylFeedback');
+        const list = SYLLABLE_DATABASE[this.syllablesDifficulty].words;
+        const wordObj = list[this.activeWordIndex % list.length];
+        this.puzzleFilledSyllables = [];
+
+        document.getElementById('puzzleImage').innerText = wordObj.emoji;
+        document.getElementById('puzzlePrompt').innerText = `Ułóż słowo: ${wordObj.word}`;
+
+        const slots = document.getElementById('puzzleSlots');
+        slots.innerHTML = '';
+        wordObj.syllables.forEach((_, idx) => {
+          const s = document.createElement('div');
+          s.className = 'syllable-slot';
+          s.id = `syl-slot-${idx}`;
+          s.innerText = '?';
+          slots.appendChild(s);
+        });
+
+        const choices = [...wordObj.syllables, ...wordObj.distractors].sort(() => Math.random() - 0.5);
+        const opts = document.getElementById('puzzleOptions');
+        opts.innerHTML = '';
+        choices.forEach(syl => {
+          const btn = document.createElement('button');
+          btn.className = 'fun-btn btn-primary';
+          btn.style.fontSize = '1.35rem';
+          btn.innerText = syl;
+          btn.onclick = () => this.handleLevel2Click(syl, wordObj, btn);
+          opts.appendChild(btn);
+        });
+
+        this.fx.speak(`Ułóż słowo: ${wordObj.word}.`);
+      }
+
+      handleLevel2Click(chosen, wordObj, btn) {
+        const expIdx = this.puzzleFilledSyllables.length;
+        const expected = wordObj.syllables[expIdx];
+        if (chosen === expected) {
+          this.fx.playClick();
+          this.fx.speak(chosen, true);
+          this.puzzleFilledSyllables.push(chosen);
+          const slot = document.getElementById(`syl-slot-${expIdx}`);
+          slot.innerText = chosen;
+          slot.classList.add('filled');
+          btn.style.visibility = 'hidden';
+
+          if (this.puzzleFilledSyllables.length === wordObj.syllables.length) {
+            this.handleSuccessAction(`Brawo! Słowo to: ${wordObj.word}! ⭐ +1`, () => {
+              this.activeWordIndex++;
+              this.renderWordPuzzleLevel2();
+            });
+          }
+        } else {
+          this.fx.playRetry();
+          this.showFeedback('sylFeedback', `Szukamy sylaby "${expected}".`, false);
+          this.fx.speak(`Nie ta sylaba. Posłuchaj: ${expected}.`);
+        }
+      }
+
+      renderWordPuzzleLevel3() {
+        this.clearFeedback('sylFeedback');
+        const list = SYLLABLE_DATABASE[this.syllablesDifficulty].words;
+        const wordObj = list[this.activeWordIndex % list.length];
+        const missingIdx = Math.floor(Math.random() * wordObj.syllables.length);
+        const correct = wordObj.syllables[missingIdx];
+
+        document.getElementById('puzzleImage').innerText = wordObj.emoji;
+        document.getElementById('puzzlePrompt').innerText = `Która sylaba pasuje do luki?`;
+
+        const slots = document.getElementById('puzzleSlots');
+        slots.innerHTML = '';
+        wordObj.syllables.forEach((s, idx) => {
+          const slot = document.createElement('div');
+          slot.className = 'syllable-slot filled';
+          if (idx === missingIdx) {
+            slot.innerText = '❓';
+            slot.style.border = '3px dashed #0284c7';
+          } else {
+            slot.innerText = s;
+          }
+          slots.appendChild(slot);
+        });
+
+        const choices = [correct, ...wordObj.distractors].sort(() => Math.random() - 0.5);
+        const opts = document.getElementById('puzzleOptions');
+        opts.innerHTML = '';
+        choices.forEach(syl => {
+          const btn = document.createElement('button');
+          btn.className = 'fun-btn btn-primary';
+          btn.style.fontSize = '1.35rem';
+          btn.innerText = syl;
+          btn.onclick = () => {
+            if (syl === correct) {
+              slots.children[missingIdx].innerText = syl;
+              slots.children[missingIdx].style.background = '#dcfce7';
+              this.handleSuccessAction(`Świetnie! ${wordObj.word}! ⭐ +1`, () => {
+                this.activeWordIndex++;
+                this.renderWordPuzzleLevel3();
+              });
+            } else {
+              this.fx.playRetry();
+              this.showFeedback('sylFeedback', 'To nie ta sylaba. Spróbuj innej!', false);
+              this.fx.speak("To nie ta sylaba.");
+            }
+          };
+          opts.appendChild(btn);
+        });
+
+        this.fx.speak(`Jaka sylaba pasuje do słowa ${wordObj.word}?`);
+      }
+
+      // =======================================================
+      // MODUŁ 2: MATEMATYKA (Z ROZBUDOWANĄ TRUDNOŚCIĄ)
+      // =======================================================
+      showMathMenu() {
+        this.fx.playClick();
+        this.switchScreen('screen-math-menu');
+        this.fx.speak("Wyspa Matematyki. Wybierz zakres i zadanie!");
+      }
+
+      setMathDifficulty(diff) {
+        this.mathDifficulty = diff;
+        this.fx.playClick();
+        document.getElementById('diffMathEasy').className = `diff-pill ${diff === 'easy' ? 'active accent' : ''}`;
+        document.getElementById('diffMathMed').className = `diff-pill ${diff === 'medium' ? 'active accent' : ''}`;
+        document.getElementById('diffMathHard').className = `diff-pill ${diff === 'hard' ? 'active accent' : ''}`;
+
+        const diffNames = { easy: "zakres do 10", medium: "do 20 z przekroczeniem progu", hard: "mistrz z trzema liczbami" };
+        this.fx.speak(`Wybrano: ${diffNames[diff]}`);
+      }
+
+      startMathLevel(lvl) {
+        this.fx.playClick();
+        this.currentMathLevel = lvl;
+        this.showHelperDots = false;
+        if (lvl === 3) {
+          this.switchScreen('screen-ship-game');
+          this.initShipGame();
+        } else {
+          this.switchScreen('screen-math-game');
+          document.getElementById('math-game-title').innerText = lvl === 1 ? "Oblicz Wynik" : "Tajemnicze Okienko";
+          this.generateMathQuestion(lvl);
+        }
+      }
+
+      generateMathQuestion(lvl) {
+        this.clearFeedback('mathFeedback');
+        const eqArea = document.getElementById('mathEquationArea');
+        let promptText = "";
+
+        if (this.mathDifficulty === 'hard') {
+          // --- MISTRZ: 3 SKŁADNIKI ---
+          const isAdd1 = Math.random() > 0.3;
+          const a = Math.floor(Math.random() * 6) + 3; // 3..8
+          const b = Math.floor(Math.random() * 5) + 2; // 2..6
+          const c = Math.floor(Math.random() * 4) + 1; // 1..4
+          let res = isAdd1 ? a + b - c : a - b + c;
+          if (res < 0) res = a + b + c;
+
+          const op1 = isAdd1 ? '+' : '−';
+          const op2 = isAdd1 ? '−' : '+';
+          const finalRes = isAdd1 ? a + b - c : a - b + c;
+
+          if (lvl === 1) {
+            this.mathState = { correctAnswer: finalRes, prompt: `Ile to jest ${a} ${isAdd1 ? 'dodać' : 'odjąć'} ${b} ${op2 === '+' ? 'dodać' : 'odjąć'} ${c}?` };
+            eqArea.innerHTML = `<span>${a}</span><span>${op1}</span><span>${b}</span><span>${op2}</span><span>${c}</span><span>=</span><div class="math-box-gap">?</div>`;
+          } else {
+            // Okienko na 3. pozycji
+            this.mathState = { correctAnswer: c, prompt: `Jaka liczba musi być w okienku, aby wynik wynosił ${finalRes}?` };
+            eqArea.innerHTML = `<span>${a}</span><span>${op1}</span><span>${b}</span><span>${op2}</span><div class="math-box-gap">?</div><span>=</span><span>${finalRes}</span>`;
+          }
+          this.renderDots(a, b, isAdd1);
+        } else if (this.mathDifficulty === 'medium') {
+          // --- DO 20 Z PRZEKROCZENIEM PROGU DZIESIĄTKOWEGO ---
+          const isAdd = Math.random() > 0.5;
+          let a, b, res;
+          if (isAdd) {
+            // Próg dziesiątkowy: a + b > 10
+            a = Math.floor(Math.random() * 4) + 6; // 6..9
+            b = Math.floor(Math.random() * 4) + 5; // 5..8
+            res = a + b; // 11..17
+          } else {
+            // Odejmowanie z przekroczeniem progu: np. 14 - 6 = 8
+            res = Math.floor(Math.random() * 4) + 6; // 6..9
+            b = Math.floor(Math.random() * 4) + 5;   // 5..8
+            a = res + b; // 11..17
+          }
+
+          const opSymbol = isAdd ? '+' : '−';
+          if (lvl === 1) {
+            this.mathState = { correctAnswer: res, prompt: `Ile to jest ${a} ${isAdd ? 'dodać' : 'odjąć'} ${b}?` };
+            eqArea.innerHTML = `<span>${a}</span><span>${opSymbol}</span><span>${b}</span><span>=</span><div class="math-box-gap">?</div>`;
+          } else {
+            const gapInMid = Math.random() > 0.5;
+            const ans = gapInMid ? b : a;
+            eqArea.innerHTML = gapInMid ?
+              `<span>${a}</span><span>${opSymbol}</span><div class="math-box-gap">?</div><span>=</span><span>${res}</span>` :
+              `<div class="math-box-gap">?</div><span>${opSymbol}</span><span>${b}</span><span>=</span><span>${res}</span>`;
+            this.mathState = { correctAnswer: ans, prompt: gapInMid ? `${a} ${isAdd ? 'dodać ile' : 'odjąć ile'} daje ${res}?` : `Od jakiej liczby zacząć, by wynik wynosił ${res}?` };
+          }
+          this.renderDots(a, b, isAdd);
+        } else {
+          // --- DO 10 (STANDARD) ---
+          const isAdd = Math.random() > 0.45;
+          let a, b, res;
+          if (isAdd) {
+            a = Math.floor(Math.random() * 5) + 1;
+            b = Math.floor(Math.random() * 4) + 1;
+            res = a + b;
+          } else {
+            res = Math.floor(Math.random() * 4) + 1;
+            b = Math.floor(Math.random() * 4) + 1;
+            a = res + b;
+          }
+
+          const opSymbol = isAdd ? '+' : '−';
+          if (lvl === 1) {
+            this.mathState = { correctAnswer: res, prompt: `Ile to jest ${a} ${isAdd ? 'dodać' : 'odjąć'} ${b}?` };
+            eqArea.innerHTML = `<span>${a}</span><span>${opSymbol}</span><span>${b}</span><span>=</span><div class="math-box-gap">?</div>`;
+          } else {
+            const gapInMid = Math.random() > 0.5;
+            const ans = gapInMid ? b : a;
+            eqArea.innerHTML = gapInMid ?
+              `<span>${a}</span><span>${opSymbol}</span><div class="math-box-gap">?</div><span>=</span><span>${res}</span>` :
+              `<div class="math-box-gap">?</div><span>${opSymbol}</span><span>${b}</span><span>=</span><span>${res}</span>`;
+            this.mathState = { correctAnswer: ans, prompt: gapInMid ? `${a} ${isAdd ? 'dodać ile' : 'odjąć ile'} daje ${res}?` : `Jaka liczba na początku da ${res}?` };
+          }
+          this.renderDots(a, b, isAdd);
+        }
+
+        // Generowanie 3 opcji
+        const answers = new Set([this.mathState.correctAnswer]);
+        while (answers.size < 3) {
+          const delta = (Math.random() > 0.5 ? 1 : -1) * (Math.floor(Math.random() * 3) + 1);
+          const f = this.mathState.correctAnswer + delta;
+          if (f >= 0 && f <= 25) answers.add(f);
+        }
+
+        const optGrid = document.getElementById('mathOptionsGrid');
+        optGrid.innerHTML = '';
+        Array.from(answers).sort(() => Math.random() - 0.5).forEach(ans => {
+          const btn = document.createElement('button');
+          btn.className = 'math-opt-btn';
+          btn.innerText = ans;
+          btn.onclick = () => {
+            if (ans === this.mathState.correctAnswer) {
+              const gap = document.querySelector('.math-box-gap');
+              if (gap) gap.innerText = ans;
+              this.handleSuccessAction(`Świetnie! Wynik to ${ans}! ⭐ +1`, () => {
+                this.generateMathQuestion(this.currentMathLevel);
+              });
+            } else {
+              this.fx.playRetry();
+              this.showFeedback('mathFeedback', 'Prawie! Przelicz jeszcze raz.', false);
+              this.fx.speak("Niezbyt dokładnie. Spróbuj jeszcze raz!");
+            }
+          };
+          optGrid.appendChild(btn);
+        });
+
+        this.fx.speak(this.mathState.prompt);
+      }
+
+      renderDots(numA, numB, isAdd) {
+        const area = document.getElementById('helperDotsArea');
+        area.innerHTML = '';
+        const cont = document.createElement('div');
+        cont.style.display = 'flex';
+        cont.style.justifyContent = 'center';
+        cont.style.gap = '8px';
+        cont.style.marginTop = '6px';
+        cont.style.flexWrap = 'wrap';
+
+        const makeDots = (cnt, color) => {
+          const g = document.createElement('div');
+          g.style.display = 'flex';
+          g.style.gap = '3px';
+          for (let i = 0; i < cnt; i++) {
+            const d = document.createElement('div');
+            d.style.width = '12px';
+            d.style.height = '12px';
+            d.style.borderRadius = '50%';
+            d.style.background = color;
+            g.appendChild(d);
+          }
+          return g;
+        };
+
+        cont.appendChild(makeDots(numA, '#f59e0b'));
+        const s = document.createElement('span');
+        s.style.fontWeight = '900';
+        s.innerText = isAdd ? '+' : '−';
+        cont.appendChild(s);
+        cont.appendChild(makeDots(numB, isAdd ? '#0284c7' : '#94a3b8'));
+
+        area.appendChild(cont);
+        area.style.display = this.showHelperDots ? 'block' : 'none';
+      }
+
+      toggleHelperDots() {
+        this.fx.playClick();
+        this.showHelperDots = !this.showHelperDots;
+        document.getElementById('helperDotsArea').style.display = this.showHelperDots ? 'block' : 'none';
+      }
+
+      initShipGame() {
+        this.clearFeedback('shipFeedback');
+        const ship = document.getElementById('shipElement');
+        const signPlc = document.getElementById('shipSignPlaceholder');
+
+        ship.style.transition = 'none';
+        ship.style.left = '10px';
+        signPlc.innerText = '?';
+        signPlc.style.color = '#0284c7';
+
+        const isAdd = Math.random() > 0.5;
+        let numA, numB, res;
+
+        if (this.mathDifficulty === 'medium' || this.mathDifficulty === 'hard') {
+          // Trudniejsze statki: liczby do 20!
+          numA = Math.floor(Math.random() * 6) + 7; // 7..12
+          numB = Math.floor(Math.random() * 5) + 3; // 3..7
+          res = isAdd ? numA + numB : numA - numB;
+          if (res < 0) { res = numA + numB; }
+        } else {
+          numA = Math.floor(Math.random() * 5) + 1;
+          numB = Math.floor(Math.random() * 4) + 1;
+          res = isAdd ? numA + numB : numA + numB;
+          if (!isAdd) {
+            const temp = res;
+            res = numA;
+            numA = temp;
+          }
+        }
+
+        this.shipState = { numA, numB, res, correctSign: isAdd ? '+' : '-', locked: false };
+        document.getElementById('shipNumA').innerText = numA;
+        document.getElementById('shipNumB').innerText = numB;
+        document.getElementById('portTargetValue').innerText = res;
+
+        this.fx.speak(`Statek ma liczby ${numA} i ${numB}, a port to ${res}. Wybierz plus lub minus!`);
+      }
+
+      submitShipOperator(sign) {
+        if (this.shipState.locked) return;
+        const signPlc = document.getElementById('shipSignPlaceholder');
+        const ship = document.getElementById('shipElement');
+        signPlc.innerText = sign;
+
+        if (sign === this.shipState.correctSign) {
+          this.shipState.locked = true;
+          signPlc.style.color = '#15803d';
+
+          ship.style.transition = 'left 1.2s cubic-bezier(0.25, 1, 0.5, 1)';
+          const seaWidth = document.getElementById('seaStage').offsetWidth;
+          ship.style.left = `${Math.max(10, seaWidth - 210)}px`;
+
+          this.handleSuccessAction(`Brawo! Statek wpłynął do portu! ⭐ +1`, () => {
+            this.initShipGame();
+          });
+        } else {
+          this.fx.playRetry();
+          signPlc.style.color = '#dc2626';
+          const hint = this.shipState.correctSign === '+' ? 'dodać (+)' : 'odjąć (−)';
+          this.showFeedback('shipFeedback', `Nie ten znak! Spróbuj ${hint}!`, false);
+          this.fx.speak(`Pomyłka. Spróbuj drugi znak!`);
+        }
+      }
+
+      // =======================================================
+      // MODUŁ 3: KALIGRAFIA Z PRECYZYJNĄ WALIDACJĄ KAŻDEJ KRESKI
+      // =======================================================
+      showTracingMenu() {
+        this.fx.playClick();
+        this.switchScreen('screen-tracing');
+        this.setTracingCategory('letters');
+        this.fx.speak("Pisanie po śladzie. Napisz dokładnie wszystkie kreski litery!");
+      }
+
+      setTracingCategory(cat) {
+        this.tracingCategory = cat;
+        this.currentTraceIndex = 0;
+        document.getElementById('btnTraceLetters').className = cat === 'letters' ? 'fun-btn btn-purple' : 'fun-btn btn-primary';
+        document.getElementById('btnTraceNumbers').className = cat === 'numbers' ? 'fun-btn btn-purple' : 'fun-btn btn-accent';
+
+        const tabs = document.getElementById('tracingTabs');
+        tabs.innerHTML = '';
+        const list = PRECISION_STROKES[cat];
+        list.forEach((item, idx) => {
+          const tab = document.createElement('div');
+          tab.className = `trace-tab ${idx === 0 ? 'active' : ''}`;
+          tab.innerText = item.char;
+          tab.onclick = () => {
+            document.querySelectorAll('.trace-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            this.currentTraceIndex = idx;
+            this.initLetterTrack();
+            this.fx.speak(`Piszemy: ${cat === 'letters' ? 'litera' : 'cyfra'} ${item.char}`);
+          };
+          tabs.appendChild(tab);
+        });
+
+        this.initLetterTrack();
+      }
+
+      setTraceColor(color, el) {
+        this.traceColor = color;
+        document.querySelectorAll('.crayon-color').forEach(c => c.classList.remove('active'));
+        el.classList.add('active');
+        this.fx.playClick();
+      }
+
+      initTracingCanvas() {
+        const canvas = document.getElementById('tracingCanvas');
+        const ctx = canvas.getContext('2d');
+
+        const getPos = (e) => {
+          const rect = canvas.getBoundingClientRect();
+          const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+          const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+          return {
+            x: (clientX - rect.left) * (canvas.width / rect.width),
+            y: (clientY - rect.top) * (canvas.height / rect.height)
+          };
+        };
+
+        const onStart = (e) => {
+          e.preventDefault();
+          this.isDrawing = true;
+          const pos = getPos(e);
+          ctx.beginPath();
+          ctx.moveTo(pos.x, pos.y);
+          this.registerStrokeTouch(pos.x, pos.y);
+        };
+
+        const onMove = (e) => {
+          if (!this.isDrawing) return;
+          e.preventDefault();
+          const pos = getPos(e);
+          ctx.strokeStyle = this.traceColor;
+          ctx.lineWidth = 20;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.lineTo(pos.x, pos.y);
+          ctx.stroke();
+
+          this.registerStrokeTouch(pos.x, pos.y);
+        };
+
+        const onEnd = (e) => {
+          e.preventDefault();
+          this.isDrawing = false;
+          // Po oderwaniu palca sprawdzamy czy litera jest kompletna
+          this.validateEntireLetterCompletion();
+        };
+
+        canvas.addEventListener('mousedown', onStart);
+        canvas.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onEnd);
+
+        canvas.addEventListener('touchstart', onStart, { passive: false });
+        canvas.addEventListener('touchmove', onMove, { passive: false });
+        window.addEventListener('touchend', onEnd);
+      }
+
+      initLetterTrack() {
+        const canvas = document.getElementById('tracingCanvas');
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        this.isTraceComplete = false;
+        this.clearFeedback('traceFeedback');
+        document.getElementById('traceProgressBar').style.width = '0%';
+
+        const item = PRECISION_STROKES[this.tracingCategory][this.currentTraceIndex];
+
+        // Przygotowanie próbek dla każdej kreski osobno
+        this.strokeSamplePoints = [];
+        this.strokeHits = [];
+
+        item.strokes.forEach(strokeObj => {
+          const pts = this.sampleStrokePoints(strokeObj.path);
+          this.strokeSamplePoints.push(pts);
+          this.strokeHits.push(new Set());
+        });
+
+        // 1. Rysujemy szeroki błękitny tor prowadzący dla każdej kreski
+        ctx.save();
+        ctx.strokeStyle = 'rgba(186, 230, 253, 0.65)';
+        ctx.lineWidth = 30;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        item.strokes.forEach(s => {
+          ctx.beginPath();
+          s.path.forEach((pt, i) => {
+            if (i === 0) ctx.moveTo(pt[0], pt[1]);
+            else ctx.lineTo(pt[0], pt[1]);
+          });
+          ctx.stroke();
+        });
+
+        // 2. Kropkowana oś
+        ctx.strokeStyle = '#0284c7';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([5, 7]);
+        item.strokes.forEach(s => {
+          ctx.beginPath();
+          s.path.forEach((pt, i) => {
+            if (i === 0) ctx.moveTo(pt[0], pt[1]);
+            else ctx.lineTo(pt[0], pt[1]);
+          });
+          ctx.stroke();
+        });
+        ctx.setLineDash([]);
+
+        // 3. Numerki startowe dla każdej kreski
+        item.strokes.forEach((s, idx) => {
+          const startPt = s.path[0];
+          ctx.fillStyle = '#22c55e';
+          ctx.beginPath();
+          ctx.arc(startPt[0], startPt[1], 12, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = 'white';
+          ctx.font = 'bold 12px Nunito';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText((idx + 1).toString(), startPt[0], startPt[1]);
+        });
+        ctx.restore();
+
+        // Render odznak kresek (np. Kreska 1: ..., Kreska 2: ...)
+        this.renderStrokeBadges();
+      }
+
+      sampleStrokePoints(path) {
+        const samples = [];
+        for (let i = 0; i < path.length - 1; i++) {
+          const p1 = path[i];
+          const p2 = path[i + 1];
+          const dist = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]);
+          const steps = Math.max(1, Math.floor(dist / 6));
+          for (let s = 0; s <= steps; s++) {
+            const t = s / steps;
+            samples.push({
+              x: p1[0] + (p2[0] - p1[0]) * t,
+              y: p1[1] + (p2[1] - p1[1]) * t
+            });
+          }
+        }
+        return samples;
+      }
+
+      renderStrokeBadges() {
+        const row = document.getElementById('strokeBadgesRow');
+        row.innerHTML = '';
+        const item = PRECISION_STROKES[this.tracingCategory][this.currentTraceIndex];
+
+        item.strokes.forEach((s, i) => {
+          const badge = document.createElement('div');
+          badge.className = 'stroke-badge';
+          badge.id = `strokeBadge_${i}`;
+          badge.innerHTML = `<span>Kreska ${i + 1} (${s.name}):</span> <b id="strokeStatus_${i}">0%</b>`;
+          row.appendChild(badge);
+        });
+      }
+
+      registerStrokeTouch(x, y) {
+        const radius = 22; // Tolerancja dotyku
+        let totalSamplesCount = 0;
+        let totalHitsCount = 0;
+
+        this.strokeSamplePoints.forEach((ptsList, strokeIdx) => {
+          totalSamplesCount += ptsList.length;
+          ptsList.forEach((pt, ptIdx) => {
+            if (!this.strokeHits[strokeIdx].has(ptIdx)) {
+              const dist = Math.hypot(pt.x - x, pt.y - y);
+              if (dist <= radius) {
+                this.strokeHits[strokeIdx].add(ptIdx);
+              }
+            }
+          });
+          totalHitsCount += this.strokeHits[strokeIdx].size;
+
+          // Aktualizacja odznaki tej kreski
+          const strokePct = Math.round((this.strokeHits[strokeIdx].size / ptsList.length) * 100);
+          const badge = document.getElementById(`strokeBadge_${strokeIdx}`);
+          const statusText = document.getElementById(`strokeStatus_${strokeIdx}`);
+
+          if (badge && statusText) {
+            statusText.innerText = `${strokePct}%`;
+            if (strokePct >= 70) {
+              badge.className = 'stroke-badge done';
+              statusText.innerText = `Gotowa ✓`;
+            } else {
+              badge.className = 'stroke-badge';
+            }
+          }
+        });
+
+        // Ogólny pasek postępu
+        const overallPct = Math.min(100, Math.round((totalHitsCount / totalSamplesCount) * 100));
+        document.getElementById('traceProgressBar').style.width = `${overallPct}%`;
+
+        // Natychmiastowe sprawdzenie czy WSZYSTKIE kreski są ukończone
+        this.checkAllStrokesSatisfied();
+      }
+
+      checkAllStrokesSatisfied() {
+        if (this.isTraceComplete) return;
+
+        // Warunek rygorystyczny: KAŻDA pojedyncza kreska musi mieć min. 70% pokrycia!
+        let allDone = true;
+        this.strokeSamplePoints.forEach((ptsList, strokeIdx) => {
+          const strokePct = this.strokeHits[strokeIdx].size / ptsList.length;
+          if (strokePct < 0.70) {
+            allDone = false;
+          }
+        });
+
+        if (allDone) {
+          this.triggerTraceWin();
+        }
+      }
+
+      validateEntireLetterCompletion() {
+        if (this.isTraceComplete) return;
+
+        // Szukamy nieukończonych kresek, by podpowiedzieć dziecku
+        const item = PRECISION_STROKES[this.tracingCategory][this.currentTraceIndex];
+        const missingStrokes = [];
+
+        this.strokeSamplePoints.forEach((ptsList, strokeIdx) => {
+          const strokePct = this.strokeHits[strokeIdx].size / ptsList.length;
+          if (strokePct < 0.70) {
+            missingStrokes.push(item.strokes[strokeIdx].name);
+            const badge = document.getElementById(`strokeBadge_${strokeIdx}`);
+            if (badge) badge.className = 'stroke-badge missing';
+          }
+        });
+
+        if (missingStrokes.length > 0) {
+          const msg = `Dokończ literkę! Brakuje jeszcze: ${missingStrokes.join(', ')}!`;
+          this.showFeedback('traceFeedback', msg, false);
+          this.fx.playRetry();
+          this.fx.speak(`Dokończ literkę! Brakuje jeszcze: ${missingStrokes[0]}.`);
+        }
+      }
+
+      triggerTraceWin() {
+        this.isTraceComplete = true;
+        const item = PRECISION_STROKES[this.tracingCategory][this.currentTraceIndex];
+        this.handleSuccessAction(`Wspaniale! Cała ${this.tracingCategory === 'letters' ? 'litera' : 'cyfra'} ${item.char} napisana perfekcyjnie! ⭐ +1`, () => {
+          this.isTraceComplete = false;
+          if (this.currentTraceIndex < PRECISION_STROKES[this.tracingCategory].length - 1) {
+            this.currentTraceIndex++;
+            document.querySelectorAll('.trace-tab').forEach((t, i) => {
+              t.classList.toggle('active', i === this.currentTraceIndex);
+            });
+            this.initLetterTrack();
+          }
+        });
+      }
+
+      clearTraceCanvas() {
+        this.fx.playClick();
+        this.initLetterTrack();
+      }
+
+      // =======================================================
+      // MODUŁ 4: ALBUM NAKLEJEK
+      // =======================================================
+      showStickersMenu() {
+        this.fx.playClick();
+        this.switchScreen('screen-stickers');
+        this.renderStickersShelf();
+        this.fx.speak("Twój piórnik z naklejkami!");
+      }
+
+      renderStickersShelf() {
+        const shelf = document.getElementById('stickersShelf');
+        shelf.innerHTML = '';
+        const user = this.getActiveUser();
+
+        STICKERS_COLLECTION.forEach(st => {
+          const unlocked = (user.stars || 0) >= st.cost;
+          const card = document.createElement('div');
+          card.className = `sticker-card ${unlocked ? 'unlocked' : 'locked'}`;
+          card.innerHTML = `
+            <div style="font-size:2.2rem;">${st.icon}</div>
+            <div style="font-weight:900; font-size:0.75rem; color:#1e293b;">${st.name}</div>
+            <div style="font-size:0.7rem; font-weight:800; color:#b45309;">${unlocked ? 'Możesz brać!' : `⭐ ${st.cost}`}</div>
+          `;
+          if (unlocked) {
+            card.onclick = () => this.placeStickerOnBoard(st.icon);
+          }
+          shelf.appendChild(card);
+        });
+      }
+
+      placeStickerOnBoard(icon) {
+        this.fx.playClick();
+        const board = document.getElementById('stickerBoard');
+        const st = document.createElement('div');
+        st.className = 'board-placed-sticker';
+        st.innerText = icon;
+
+        const x = 20 + Math.random() * (board.offsetWidth - 70);
+        const y = 20 + Math.random() * (board.offsetHeight - 70);
+        st.style.left = `${x}px`;
+        st.style.top = `${y}px`;
+
+        let isDragging = false;
+        const onStart = () => { isDragging = true; };
+        const onMove = (e) => {
+          if (!isDragging) return;
+          const rect = board.getBoundingClientRect();
+          const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+          const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+          st.style.left = `${Math.max(0, Math.min(board.offsetWidth - 55, clientX - rect.left - 25))}px`;
+          st.style.top = `${Math.max(0, Math.min(board.offsetHeight - 55, clientY - rect.top - 25))}px`;
+        };
+        const onEnd = () => { isDragging = false; };
+
+        st.addEventListener('mousedown', onStart);
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onEnd);
+        st.addEventListener('touchstart', onStart);
+        window.addEventListener('touchmove', onMove);
+        window.addEventListener('touchend', onEnd);
+
+        board.appendChild(st);
+        this.fx.speak("Przyklejono naklejkę!");
+      }
+
+      clearStickerBoard() {
+        this.fx.playClick();
+        document.getElementById('stickerBoard').innerHTML = '';
+      }
+
+      // =======================================================
+      // MODUŁ 5: MULTIPLAYER
+      // =======================================================
+      showMultiplayerMenu() {
+        this.fx.playClick();
+        this.switchScreen('screen-multiplayer');
+        this.p1Score = 0;
+        this.p2Score = 0;
+        this.updateMultiScores();
+        this.setMultiplayerMode('split');
+        this.fx.speak("Morski Wyścig Statków!");
+      }
+
+      setMultiplayerMode(mode) {
+        this.multiMode = mode;
+        this.fx.playClick();
+
+        document.getElementById('btnModeSplit').className = mode === 'split' ? 'fun-btn btn-green' : 'fun-btn btn-primary';
+        document.getElementById('btnModeTurn').className = mode === 'turn' ? 'fun-btn btn-green' : 'fun-btn btn-accent';
+        document.getElementById('btnModeP2P').className = mode === 'p2p' ? 'fun-btn btn-green' : 'fun-btn btn-purple';
+
+        document.getElementById('p2pSetupPanel').style.display = mode === 'p2p' ? 'block' : 'none';
+
+        if (mode === 'p2p') this.initP2P();
+        this.generateMultiQuestions();
+      }
+
+      updateMultiScores() {
+        document.getElementById('p1Score').innerText = this.p1Score;
+        document.getElementById('p2Score').innerText = this.p2Score;
+
+        const p1Pct = (this.p1Score / 5) * 80;
+        const p2Pct = (this.p2Score / 5) * 80;
+        document.getElementById('p1Ship').style.left = `${8 + p1Pct}%`;
+        document.getElementById('p2Ship').style.left = `${8 + p2Pct}%`;
+      }
+
+      generateMultiQuestions() {
+        this.renderMultiPlayerQuestion(1);
+        this.renderMultiPlayerQuestion(2);
+      }
+
+      renderMultiPlayerQuestion(pNum) {
+        const isAdd = Math.random() > 0.4;
+        const a = Math.floor(Math.random() * 6) + 2;
+        const b = Math.floor(Math.random() * 5) + 1;
+        const ans = isAdd ? a + b : a + b;
+        const first = isAdd ? a : ans;
+        const correct = isAdd ? a + b : ans - b;
+
+        document.getElementById(`p${pNum}Equation`).innerText = `${first} ${isAdd ? '+' : '−'} ${b} = ?`;
+
+        const choices = new Set([correct]);
+        while (choices.size < 3) {
+          const fake = correct + (Math.random() > 0.5 ? 1 : -1) * (Math.floor(Math.random() * 3) + 1);
+          if (fake >= 0) choices.add(fake);
+        }
+
+        const optsEl = document.getElementById(`p${pNum}Options`);
+        optsEl.innerHTML = '';
+        Array.from(choices).sort(() => Math.random() - 0.5).forEach(val => {
+          const btn = document.createElement('button');
+          btn.className = 'math-opt-btn';
+          btn.style.fontSize = '1.35rem';
+          btn.innerText = val;
+          btn.onclick = () => this.handleMultiAnswer(pNum, val, correct);
+          optsEl.appendChild(btn);
+        });
+      }
+
+      handleMultiAnswer(pNum, chosen, correct) {
+        if (chosen === correct) {
+          this.fx.playSuccess();
+          if (pNum === 1) this.p1Score++;
+          else this.p2Score++;
+
+          this.updateMultiScores();
+
+          if (this.p1Score >= 5 || this.p2Score >= 5) {
+            const winner = this.p1Score >= 5 ? 'Gracz 1 (Błękitny)' : 'Gracz 2 (Złoty)';
+            this.handleSuccessAction(`🏆 ${winner} WYGRYWA WYŚCIG!`, () => {
+              this.p1Score = 0;
+              this.p2Score = 0;
+              this.updateMultiScores();
+              this.generateMultiQuestions();
+            });
+            return;
+          }
+
+          this.renderMultiPlayerQuestion(pNum);
+
+          if (this.peerConn && this.peerConn.open) {
+            this.peerConn.send({ type: 'score', p1: this.p1Score, p2: this.p2Score });
+          }
+        } else {
+          this.fx.playRetry();
+        }
+      }
+
+      initP2P() {
+        if (this.peer) return;
+        const code = 'SZKOLA-' + Math.floor(1000 + Math.random() * 9000);
+        document.getElementById('myRoomCode').innerText = code;
+
+        if (typeof Peer !== 'undefined') {
+          this.peer = new Peer(code);
+          this.peer.on('connection', (conn) => {
+            this.peerConn = conn;
+            this.setupP2PListeners();
+            document.getElementById('p2pStatus').innerText = 'Połączono z drugim telefonem! 🚀';
+            this.fx.speak("Drugi gracz dołączył!");
+          });
+        }
+      }
+
+      joinP2PRoom() {
+        const targetId = document.getElementById('joinRoomInput').value.trim().toUpperCase();
+        if (!targetId || !this.peer) return;
+
+        document.getElementById('p2pStatus').innerText = `Łączenie z ${targetId}...`;
+        this.peerConn = this.peer.connect(targetId);
+        this.setupP2PListeners();
+      }
+
+      setupP2PListeners() {
+        this.peerConn.on('open', () => {
+          document.getElementById('p2pStatus').innerText = 'Połączono! Start! 🚀';
+          this.fx.speak("Połączono z pokojem gry!");
+        });
+        this.peerConn.on('data', (d) => {
+          if (d.type === 'score') {
+            this.p1Score = d.p1;
+            this.p2Score = d.p2;
+            this.updateMultiScores();
+          }
+        });
+      }
+
+      // =======================================================
+      // WSPÓLNY FEEDBACK & NAGRODY
+      // =======================================================
+      handleSuccessAction(message, nextCallback) {
+        this.fx.launchFireworks(3);
+        this.addStars(1);
+        const id = this.getActiveFeedbackId();
+        this.showFeedback(id, message, true);
+        this.fx.speak(message);
+
+        setTimeout(() => {
+          this.clearFeedback(id);
+          if (nextCallback) nextCallback();
+        }, 2000);
+      }
+
+      getActiveFeedbackId() {
+        if (this.currentScreen === 'screen-syllables-game') return 'sylFeedback';
+        if (this.currentScreen === 'screen-math-game') return 'mathFeedback';
+        if (this.currentScreen === 'screen-ship-game') return 'shipFeedback';
+        if (this.currentScreen === 'screen-tracing') return 'traceFeedback';
+        if (this.currentScreen === 'screen-multiplayer') return 'multiFeedback';
+        return 'sylFeedback';
+      }
+
+      showFeedback(id, msg, isSuccess) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.className = `feedback-banner ${isSuccess ? 'success' : 'retry'}`;
+        el.innerHTML = `<span>${isSuccess ? '🎆' : '💡'}</span><span>${msg}</span>`;
+        el.style.display = 'flex';
+      }
+
+      clearFeedback(id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.style.display = 'none';
+          el.innerHTML = '';
+        }
+      }
+    }
+
+    // Inicjalizacja
+    let app;
+    window.addEventListener('DOMContentLoaded', () => {
+      app = new SchoolApp();
+    });
+  </script>
+</body>
+</html>
